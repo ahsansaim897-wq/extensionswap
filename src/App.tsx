@@ -41,6 +41,7 @@ import confetti from 'canvas-confetti';
 import { useTheme } from './context/ThemeContext';
 import { AdSlot } from './components/AdSlot';
 import { FaqSection } from './components/FaqSection';
+import { ArticlesSection } from './components/ArticlesSection';
 
 export default function App() {
   const { isDark } = useTheme();
@@ -567,6 +568,8 @@ export default function App() {
         </Suspense>
 
         <FaqSection />
+
+        <ArticlesSection />
 
         {/* AdSense: in-feed ad after the guide, before the footer */}
         <AdSlot slot="after-guide" format="rectangle" label="Advertisement" />
