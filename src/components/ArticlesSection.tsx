@@ -2,6 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { ArrowRight, BookOpen } from 'lucide-react';
 
+const TAG_BADGE: Record<string, string> = {
+  Image: 'from-indigo-600 to-violet-600',
+  Document: 'from-rose-600 to-red-500',
+  Data: 'from-teal-600 to-emerald-500',
+  Audio: 'from-amber-500 to-orange-500',
+};
+
 const ARTICLES = [
   {
     href: '/jpg-guide.html',
@@ -101,7 +108,7 @@ export const ArticlesSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+      className={`w-full mt-16 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
     >
       <div className="text-center mb-8">
         <h2
@@ -143,7 +150,7 @@ export const ArticlesSection: React.FC = () => {
                 loading="lazy"
                 className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.08]"
               />
-              <span className="absolute top-3 left-3 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-lg shadow-indigo-600/40">
+              <span className={`absolute top-3 left-3 rounded-full bg-gradient-to-r ${TAG_BADGE[a.tag]} px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-lg shadow-indigo-600/40`}>
                 {a.tag}
               </span>
               <span className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/60 to-transparent" />

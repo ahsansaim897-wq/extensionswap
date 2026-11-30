@@ -373,7 +373,7 @@ export default function App() {
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center w-full mb-10">
           <h1
             className={`text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4 ${
               isDark ? 'text-white' : 'text-slate-900'
@@ -386,7 +386,7 @@ export default function App() {
           </h1>
 
           <p
-            className={`text-sm sm:text-base leading-relaxed max-w-2xl mx-auto ${
+            className={`text-sm sm:text-base leading-relaxed max-w-3xl mx-auto ${
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}
           >
@@ -466,7 +466,7 @@ export default function App() {
                 </div>
               ) : (
                 /* Empty State / Capabilities Showcase */
-                <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
                   <div
                     className={`p-6 rounded-2xl border flex flex-col items-start text-left transition-colors ${
                       isDark
@@ -542,7 +542,7 @@ export default function App() {
         <FaqSection />
 
         {/* SEO copy: what this converter is, who it is for, and how to use it */}
-        <section className="max-w-3xl mx-auto mt-16 px-4 sm:px-0">
+        <section className="w-full mt-16">
           <h2 className={`text-2xl font-extrabold text-center mb-4 ${isDark ? 'text-white' : 'text-slate-900'}`}>Free online file converter — no upload, no sign-up</h2>
           <p className={`text-sm leading-relaxed mb-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             ExtensionSwap is a free file converter that runs entirely in your browser. Convert HEIC photos from your iPhone to JPG, PNG images to WebP, JPG files to PDF, multi-page PDFs to JPG or PNG, and CSV tables to JSON — without uploading anything to a server. Your files never leave your device, so private photos and documents stay private.

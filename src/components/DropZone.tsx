@@ -159,7 +159,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
         id="dropzone-container"
-        className={`w-full max-w-4xl p-12 sm:p-16 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-300 relative group overflow-hidden ${
+        className={`w-full p-12 sm:p-16 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-300 relative group overflow-hidden ${
           isDragOver
             ? isDark
               ? 'border-indigo-500 bg-indigo-500/10 scale-[1.01] shadow-2xl shadow-indigo-500/10 ring-4 ring-indigo-500/20'

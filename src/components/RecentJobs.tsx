@@ -72,7 +72,7 @@ export const RecentJobs: React.FC<RecentJobsProps> = ({
   };
 
   return (
-    <section className="w-full max-w-5xl mx-auto mt-12 mb-6" id="recent-conversions-section">
+    <section className="w-full mt-12 mb-6" id="recent-conversions-section">
       <div
         className={`border rounded-2xl p-5 sm:p-6 shadow-sm transition-colors ${
           isDark

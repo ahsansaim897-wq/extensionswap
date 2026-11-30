@@ -36,7 +36,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({ slot, format = 'auto', label = '
   if (!client) return null;
 
   return (
-    <div className="w-full max-w-4xl mx-auto my-6" aria-label={label}>
+    <div className="w-full my-6" aria-label={label}>
       <p className="text-[10px] uppercase tracking-wider text-slate-400 text-center mb-1">{label}</p>
       <ins
         ref={ref as never}

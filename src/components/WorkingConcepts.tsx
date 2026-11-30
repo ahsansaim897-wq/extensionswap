@@ -153,7 +153,7 @@ export const WorkingConcepts: React.FC = () => {
       }`}
     >
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
+      <div className="text-center w-full mb-10">
         <h2
           className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
             isDark ? 'text-white' : 'text-slate-900'

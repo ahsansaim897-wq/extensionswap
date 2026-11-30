@@ -62,7 +62,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className={`max-w-3xl mx-auto mt-16 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+      className={`w-full mt-16 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
       id="faq-section"
     >
       <h2 className={`text-3xl sm:text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
