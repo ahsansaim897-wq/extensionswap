@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { QueueItem, ConvertedResult, SessionRecent } from './types';
+import { QueueItem, ConvertedResult } from './types';
 import {
   extractFileExtension,
   getFileCategory,
@@ -17,7 +17,6 @@ import { Navbar } from './components/Navbar';
 import { DropZone } from './components/DropZone';
 import { ConversionCard } from './components/ConversionCard';
 import { GlobalToolbar } from './components/GlobalToolbar';
-import { RecentJobs } from './components/RecentJobs';
 import { FormatExplorerModal } from './components/FormatExplorerModal';
 const WorkingConcepts = lazy(() => import('./components/WorkingConcepts').then(m => ({ default: m.WorkingConcepts })));
 import {
@@ -42,7 +41,6 @@ export default function App() {
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [isConverting, setIsConverting] = useState(false);
   const [isExplorerOpen, setIsExplorerOpen] = useState(false);
-  const [recentJobs, setRecentJobs] = useState<SessionRecent[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const [toolHint, setToolHint] = useState<string | null>(null);
   useEffect(() => {
@@ -167,20 +165,6 @@ export default function App() {
     setQueue((prev) => prev.filter((i) => i.status !== 'completed'));
   };
 
-  // Keep finished conversions for this session only (in memory, max 9)
-  const addSessionRecent = (item: QueueItem, result: ConvertedResult) => {
-    const recent: SessionRecent = {
-      id: `${item.id}-${Date.now()}`,
-      originalName: item.name,
-      targetExtension: item.targetExtension,
-      convertedFilename: result.filename,
-      convertedSize: result.size,
-      timestamp: Date.now(),
-      blob: result.blob,
-    };
-    setRecentJobs((prev) => [recent, ...prev].slice(0, 9));
-  };
-
   // Convert a single item
   const handleConvertSingle = async (id: string) => {
     const item = queue.find((i) => i.id === id);
@@ -195,9 +179,6 @@ export default function App() {
       setQueue((prev) =>
         prev.map((i) => (i.id === id ? { ...i, status: 'completed', result } : i))
       );
-
-      // Remember for this session only
-      addSessionRecent(item, result);
 
     } catch (err: any) {
       console.error('Conversion error:', err);
@@ -228,9 +209,6 @@ export default function App() {
         setQueue((prev) =>
           prev.map((i) => (i.id === item.id ? { ...i, status: 'completed', result } : i))
         );
-
-        // Remember for this session only
-        addSessionRecent(item, result);
       } catch (err: any) {
         console.error(`Conversion failed for ${item.name}:`, err);
         setQueue((prev) =>
@@ -251,13 +229,6 @@ export default function App() {
       spread: 60,
       origin: { y: 0.8 },
     });
-  };
-
-  const handleScrollToRecent = () => {
-    const el = document.getElementById('recent-conversions-section');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   // Bulk set target extension
@@ -298,8 +269,6 @@ export default function App() {
         onOpenExplorer={() => setIsExplorerOpen(true)}
         queueCount={queue.length}
         onClearQueue={handleClearQueue}
-        recentJobsCount={recentJobs.length}
-        onScrollToRecent={handleScrollToRecent}
         onScrollToConcepts={handleScrollToConcepts}
       />
 
@@ -441,8 +410,6 @@ export default function App() {
                 </div>
               )}
 
-              {/* Recent Conversions (this session only) */}
-              <RecentJobs recentJobs={recentJobs} />
             </div>
         </div>
 

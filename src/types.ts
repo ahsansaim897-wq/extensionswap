@@ -71,13 +71,3 @@ export interface PresetConversion {
   description: string;
 }
 
-export interface SessionRecent {
-  id: string;
-  originalName: string;
-  targetExtension: string;
-  convertedFilename: string;
-  convertedSize: number;
-  timestamp: number;
-  blob: Blob;
-}
-

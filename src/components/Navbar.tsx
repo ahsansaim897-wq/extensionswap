@@ -2,7 +2,6 @@ import React from 'react';
 import {
   ArrowLeftRight,
   Layers,
-  History,
   Cpu,
   Sun,
   Moon,
@@ -13,8 +12,6 @@ interface NavbarProps {
   onOpenExplorer: () => void;
   queueCount: number;
   onClearQueue: () => void;
-  recentJobsCount?: number;
-  onScrollToRecent?: () => void;
   onScrollToConcepts?: () => void;
 }
 
@@ -22,8 +19,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenExplorer,
   queueCount,
   onClearQueue,
-  recentJobsCount = 0,
-  onScrollToRecent,
   onScrollToConcepts,
 }) => {
   const { isDark, toggleTheme } = useTheme();
@@ -105,31 +100,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Cpu className={`w-3.5 h-3.5 ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`} />
               <span className="hidden md:inline">How It Works</span>
-            </button>
-          )}
-
-          {recentJobsCount > 0 && onScrollToRecent && (
-            <button
-              onClick={onScrollToRecent}
-              id="btn-nav-recent"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                isDark
-                  ? 'text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border-slate-800'
-                  : 'text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-200 shadow-xs'
-              }`}
-              title="Jump to recent conversions"
-            >
-              <History className="w-3.5 h-3.5 text-emerald-500" />
-              <span className="hidden sm:inline">Recent</span>
-              <span
-                className={`w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center ${
-                  isDark
-                    ? 'bg-emerald-500/20 text-emerald-400'
-                    : 'bg-emerald-100 text-emerald-800'
-                }`}
-              >
-                {recentJobsCount}
-              </span>
             </button>
           )}
 
