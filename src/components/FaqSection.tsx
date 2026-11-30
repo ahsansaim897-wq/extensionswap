@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { ChevronDown } from 'lucide-react';
 
@@ -33,16 +33,39 @@ const FAQS = [
   },
   {
     q: 'Does converting reduce image quality?',
-    a: 'JPG and WebP are lossy, so quality depends on the slider (default 90%). PNG and TIFF are lossless. Use the quality slider in each file card to balance size and quality.',
+    a: 'JPG and WebP are lossy, but this converter always uses full quality (100%), so you get maximum detail. PNG and TIFF are lossless.',
   },
 ];
 
 export const FaqSection: React.FC = () => {
   const { isDark } = useTheme();
   const [open, setOpen] = useState<number | null>(0);
+  const [visible, setVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="max-w-3xl mx-auto mt-16" id="faq-section">
-      <h2 className={`text-2xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+    <section
+      ref={sectionRef}
+      className={`max-w-3xl mx-auto mt-16 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+      id="faq-section"
+    >
+      <h2 className={`text-3xl sm:text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
         Frequently asked questions
       </h2>
       <p className={`text-sm text-center mb-6 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -50,7 +73,11 @@ export const FaqSection: React.FC = () => {
       </p>
       <div className="space-y-3">
         {FAQS.map((f, i) => (
-          <div key={i} className={`rounded-xl border overflow-hidden ${isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'}`}>
+          <div
+            key={i}
+            style={{ transitionDelay: `${i * 70}ms` }}
+            className={`rounded-xl border overflow-hidden transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/10 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'} ${isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'}`}
+          >
             <button
               onClick={() => setOpen(open === i ? null : i)}
               className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold cursor-pointer"
@@ -58,9 +85,11 @@ export const FaqSection: React.FC = () => {
               <span>{f.q}</span>
               <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open === i ? 'rotate-180' : ''}`} />
             </button>
-            {open === i && (
-              <p className={`px-4 pb-4 text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{f.a}</p>
-            )}
+            <div className={`grid transition-all duration-300 ease-in-out ${open === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+              <div className="overflow-hidden">
+                <p className={`px-4 pb-4 text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{f.a}</p>
+              </div>
+            </div>
           </div>
         ))}
       </div>

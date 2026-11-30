@@ -1,6 +1,6 @@
 import React from 'react';
 import { QueueItem } from '../types';
-import { Play, Download, Trash2, ArrowRight, CheckCircle2, Sparkles, FolderArchive } from 'lucide-react';
+import { Play, Download, Trash2, ArrowRight, ArrowLeftRight, CheckCircle2, Sparkles, FolderArchive } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useTheme } from '../context/ThemeContext';
 
@@ -9,7 +9,6 @@ interface GlobalToolbarProps {
   onConvertAll: () => void;
   onDownloadZip: () => void;
   onClearCompleted: () => void;
-  onBulkSetTarget: (targetExt: string) => void;
   isConverting: boolean;
 }
 
@@ -18,17 +17,12 @@ export const GlobalToolbar: React.FC<GlobalToolbarProps> = ({
   onConvertAll,
   onDownloadZip,
   onClearCompleted,
-  onBulkSetTarget,
   isConverting,
 }) => {
   const { isDark } = useTheme();
   const completedCount = queue.filter((i) => i.status === 'completed').length;
   const pendingCount = queue.filter((i) => i.status === 'idle' || i.status === 'error').length;
   const totalCount = queue.length;
-
-  // Determine available bulk targets based on predominant category
-  const imageCount = queue.filter((i) => i.category === 'image').length;
-  const dataCount = queue.filter((i) => i.category === 'data').length;
 
   const handleDownloadZipWithConfetti = () => {
     confetti({
@@ -56,88 +50,11 @@ export const GlobalToolbar: React.FC<GlobalToolbarProps> = ({
               isDark ? 'text-white' : 'text-slate-900'
             }`}
           >
-            {totalCount} files in queue
-          </span>
-          <span
-            className={`text-xs px-2 py-0.5 rounded-full font-medium border ${
-              isDark
-                ? 'bg-slate-800 text-slate-300 border-slate-700'
-                : 'bg-slate-100 text-slate-700 border-slate-200'
-            }`}
-          >
-            {completedCount}/{totalCount} converted
+            Added {totalCount} {totalCount === 1 ? 'file' : 'files'}
           </span>
         </div>
 
-        {/* Quick bulk target extension */}
-        {imageCount > 0 && (
-          <div
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs ${
-              isDark
-                ? 'bg-slate-950/80 border-slate-800 text-slate-400'
-                : 'bg-slate-50 border-slate-200 text-slate-600'
-            }`}
-          >
-            <span>Convert images to:</span>
-            <select
-              onChange={(e) => {
-                if (e.target.value) {
-                  onBulkSetTarget(e.target.value);
-                  e.target.value = '';
-                }
-              }}
-              defaultValue=""
-              className={`bg-transparent font-bold focus:outline-none cursor-pointer uppercase ${
-                isDark ? 'text-indigo-400' : 'text-indigo-600'
-              }`}
-              id="select-bulk-images"
-            >
-              <option value="" disabled className={isDark ? 'bg-slate-900 text-slate-400' : 'bg-white text-slate-400'}>
-                Select format...
-              </option>
-              <option value="png" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.PNG (Lossless)</option>
-              <option value="webp" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.WEBP (Compressed)</option>
-              <option value="jpg" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.JPG (Standard)</option>
-              <option value="ico" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.ICO (Favicon)</option>
-              <option value="pdf" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.PDF (Document)</option>
-              <option value="bmp" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.BMP (Bitmap)</option>
-            </select>
-          </div>
-        )}
 
-        {dataCount > 0 && (
-          <div
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs ${
-              isDark
-                ? 'bg-slate-950/80 border-slate-800 text-slate-400'
-                : 'bg-slate-50 border-slate-200 text-slate-600'
-            }`}
-          >
-            <span>Convert data to:</span>
-            <select
-              onChange={(e) => {
-                if (e.target.value) {
-                  onBulkSetTarget(e.target.value);
-                  e.target.value = '';
-                }
-              }}
-              defaultValue=""
-              className={`bg-transparent font-bold focus:outline-none cursor-pointer uppercase ${
-                isDark ? 'text-emerald-400' : 'text-emerald-600'
-              }`}
-              id="select-bulk-data"
-            >
-              <option value="" disabled className={isDark ? 'bg-slate-900 text-slate-400' : 'bg-white text-slate-400'}>
-                Select format...
-              </option>
-              <option value="json" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.JSON</option>
-              <option value="csv" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.CSV</option>
-              <option value="yaml" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.YAML</option>
-              <option value="xml" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.XML</option>
-              <option value="pdf" className={isDark ? 'bg-slate-900 text-slate-200' : 'bg-white text-slate-800'}>.PDF</option>
-            </select>
-          </div>
-        )}
       </div>
 
       {/* Right: Actions (Convert All, Download ZIP, Clear Completed) */}
@@ -172,10 +89,10 @@ export const GlobalToolbar: React.FC<GlobalToolbarProps> = ({
             onClick={onConvertAll}
             disabled={isConverting}
             id="btn-convert-all-main"
-            className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-2 shadow-md shadow-indigo-600/25 transition-all active:scale-95 cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 text-white font-semibold text-sm flex items-center gap-2 shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
           >
-            <Play className={`w-3.5 h-3.5 fill-current ${isConverting ? 'animate-spin' : ''}`} />
-            <span>{isConverting ? 'Converting...' : `Convert All — FREE (${pendingCount})`}</span>
+            <ArrowLeftRight className={`w-4 h-4 ${isConverting ? 'animate-spin' : ''}`} />
+            <span>{isConverting ? 'Converting...' : totalCount > 1 ? 'Convert All' : 'Convert'}</span>
           </button>
         )}
       </div>

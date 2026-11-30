@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { UploadCloud, FileUp, Sparkles, Image, Table, FileCode, Music, FileText, Layers } from 'lucide-react';
+import { UploadCloud, FileUp, Link as LinkIcon, Sparkles, Image, Table, FileCode, Music, FileText, Layers } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import {
   createSampleJpg,
@@ -20,8 +20,42 @@ interface DropZoneProps {
 export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = false }) => {
   const { isDark } = useTheme();
   const [isDragOver, setIsDragOver] = useState(false);
-  const [isLoadingSample, setIsLoadingSample] = useState(false);
+  const [showUrlInput, setShowUrlInput] = useState(false);
+  const [fileUrl, setFileUrl] = useState('');
+  const [urlError, setUrlError] = useState('');
+  const [isLoadingUrl, setIsLoadingUrl] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleAddFromUrl = async () => {
+    const url = fileUrl.trim();
+    if (!url) {
+      setUrlError('Please paste a file link first.');
+      return;
+    }
+    setUrlError('');
+    setIsLoadingUrl(true);
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Could not load the file (status ${response.status}).`);
+      const blob = await response.blob();
+      let name = 'downloaded-file';
+      try {
+        const pathname = new URL(url).pathname;
+        const last = pathname.split('/').filter(Boolean).pop();
+        if (last) name = decodeURIComponent(last);
+      } catch {
+        // keep default name
+      }
+      const file = new File([blob], name, { type: blob.type || undefined });
+      onFilesAdded([file]);
+      setFileUrl('');
+      setShowUrlInput(false);
+    } catch {
+      setUrlError('Could not load that link. Some websites block direct downloads — try downloading the file to your device first.');
+    } finally {
+      setIsLoadingUrl(false);
+    }
+  };
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -54,45 +88,6 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
     }
   };
 
-  const loadSample = async (
-    sampleType: 'jpg' | 'png' | 'svg' | 'tiff' | 'pdf' | 'base64' | 'csv' | 'json'
-  ) => {
-    setIsLoadingSample(true);
-    try {
-      let sampleFile: File;
-      switch (sampleType) {
-        case 'jpg':
-          sampleFile = await createSampleJpg();
-          break;
-        case 'png':
-          sampleFile = await createSamplePng();
-          break;
-        case 'svg':
-          sampleFile = createSampleSvg();
-          break;
-        case 'tiff':
-          sampleFile = createSampleTiff();
-          break;
-        case 'pdf':
-          sampleFile = createSamplePdf();
-          break;
-        case 'base64':
-          sampleFile = createSampleBase64();
-          break;
-        case 'csv':
-          sampleFile = createSampleCsv();
-          break;
-        case 'json':
-          sampleFile = createSampleJson();
-          break;
-      }
-      onFilesAdded([sampleFile]);
-    } catch (err) {
-      console.error('Error creating sample file', err);
-    } finally {
-      setIsLoadingSample(false);
-    }
-  };
 
   if (isCompact) {
     return (
@@ -101,7 +96,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`p-4 border-2 border-dashed rounded-xl cursor-pointer transition-all duration-200 flex items-center justify-between ${
+        className={`p-4 border-2 border-dashed rounded-xl cursor-pointer transition-all duration-200 flex flex-col items-center justify-center text-center gap-2 ${
           isDragOver
             ? isDark
               ? 'border-indigo-500 bg-indigo-500/10'
@@ -119,7 +114,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
           className="hidden"
           id="file-upload-input-compact"
         />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col items-center gap-1">
           <div
             className={`w-9 h-9 rounded-lg flex items-center justify-center border ${
               isDark
@@ -164,7 +159,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
         id="dropzone-container"
-        className={`w-full max-w-4xl p-8 sm:p-12 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-300 relative group overflow-hidden ${
+        className={`w-full max-w-4xl p-12 sm:p-16 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-300 relative group overflow-hidden ${
           isDragOver
             ? isDark
               ? 'border-indigo-500 bg-indigo-500/10 scale-[1.01] shadow-2xl shadow-indigo-500/10 ring-4 ring-indigo-500/20'
@@ -194,129 +189,101 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
 
         <div className="relative z-10 flex flex-col items-center text-center">
           <div
-            className={`w-20 h-20 rounded-2xl border flex items-center justify-center mb-6 shadow-inner group-hover:scale-105 transition-transform duration-200 ${
+            className={`w-24 h-24 rounded-2xl border flex items-center justify-center mb-6 shadow-inner group-hover:scale-105 transition-transform duration-200 ${
               isDark
                 ? 'bg-gradient-to-b from-indigo-500/20 to-slate-800/80 border-indigo-500/30 text-indigo-400 shadow-indigo-500/20'
                 : 'bg-gradient-to-b from-indigo-50 to-indigo-100/80 border-indigo-200 text-indigo-600 shadow-indigo-200/50'
             }`}
           >
-            <UploadCloud className="w-10 h-10 animate-pulse" />
+            <UploadCloud className="w-12 h-12 animate-pulse" />
           </div>
 
           <h2
-            className={`text-xl sm:text-2xl font-bold mb-2 tracking-tight ${
+            className={`text-2xl sm:text-3xl font-bold mb-2 tracking-tight ${
               isDark ? 'text-white' : 'text-slate-900'
             }`}
           >
-            Drop your files here to convert — 100% FREE
+            Drop Your Files
           </h2>
+
           <p
-            className={`text-sm sm:text-base max-w-2xl mb-6 leading-relaxed ${
-              isDark ? 'text-slate-400' : 'text-slate-600'
+            className={`text-xs max-w-xl mb-4 leading-relaxed ${
+              isDark ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
-            Convert seamlessly across{' '}
-            <span
-              className={`font-semibold ${
-                isDark ? 'text-indigo-300' : 'text-indigo-600'
-              }`}
-            >
-              JPG, JPEG, PNG, WEBP, HEIC, TIFF, SVG, BASE64 and PDF
-            </span>{' '}
-            — 100% privately in your browser with zero file uploads. Max 50 MB per file.
+            By using this converter, you confirm these files are yours to convert and you accept our{' '}
+            <a href="/terms.html" onClick={(e) => e.stopPropagation()} className="text-indigo-600 dark:text-indigo-400 underline hover:text-indigo-500">
+              Terms of Use
+            </a>
+            .
           </p>
 
-          <button
-            type="button"
-            id="btn-choose-files"
-            className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-md shadow-indigo-600/25 flex items-center gap-2 transition-all hover:shadow-indigo-500/35 active:scale-95 cursor-pointer"
-          >
-            <FileUp className="w-4 h-4" />
-            <span>Choose Files to Convert — FREE</span>
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              id="btn-choose-files"
+              className="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-base shadow-md shadow-indigo-600/25 flex items-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
+            >
+              <FileUp className="w-4 h-4" />
+              <span>Choose Files</span>
+            </button>
+            <button
+              type="button"
+              id="btn-from-url"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowUrlInput((v) => !v);
+                setUrlError('');
+              }}
+              className={`px-6 py-3.5 rounded-xl font-semibold text-base flex items-center gap-2 border transition-all active:scale-95 cursor-pointer ${
+                isDark
+                  ? 'bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-slate-700'
+                  : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300 shadow-xs'
+              }`}
+            >
+              <LinkIcon className="w-4 h-4" />
+              <span>From URL</span>
+            </button>
+          </div>
 
-        </div>
-      </div>
-
-      {/* Quick Test Samples */}
-      <div className="w-full max-w-4xl mt-6 px-2">
-        <div className="flex items-center justify-between mb-3">
-          <span
-            className={`text-xs font-semibold tracking-wider uppercase flex items-center gap-1.5 ${
-              isDark ? 'text-slate-400' : 'text-slate-600'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            Quick Test Samples (Click to load & test)
-          </span>
-          {isLoadingSample && (
-            <span className="text-xs text-indigo-600 dark:text-indigo-400 flex items-center gap-1 animate-pulse">
-              Generating sample file...
-            </span>
+          {showUrlInput && (
+            <div
+              className="w-full max-w-xl mt-4 flex flex-col gap-2"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex gap-2">
+                <input
+                  type="url"
+                  value={fileUrl}
+                  onChange={(e) => setFileUrl(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleAddFromUrl();
+                  }}
+                  placeholder="Paste a direct file link, e.g. https://example.com/photo.jpg"
+                  className={`flex-1 px-3 py-2.5 rounded-xl text-sm border focus:outline-none focus:border-indigo-500 ${
+                    isDark
+                      ? 'bg-slate-950 border-slate-700 text-slate-200 placeholder-slate-500'
+                      : 'bg-white border-slate-300 text-slate-800 placeholder-slate-400'
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={handleAddFromUrl}
+                  disabled={isLoadingUrl}
+                  className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold text-sm cursor-pointer"
+                >
+                  {isLoadingUrl ? 'Loading…' : 'Add'}
+                </button>
+              </div>
+              {urlError && (
+                <p className="text-xs text-rose-500 text-left">{urlError}</p>
+              )}
+            </div>
           )}
-        </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
-          {[
-            { type: 'jpg' as const, label: 'JPG', sub: 'Sunset', icon: Image, color: 'blue' },
-            { type: 'png' as const, label: 'PNG', sub: 'Transparent', icon: Image, color: 'purple' },
-            { type: 'svg' as const, label: 'SVG', sub: 'Vector', icon: FileCode, color: 'emerald' },
-            { type: 'tiff' as const, label: 'TIFF', sub: 'Raw Print', icon: Layers, color: 'teal' },
-            { type: 'pdf' as const, label: 'PDF', sub: 'Document', icon: FileText, color: 'rose' },
-            { type: 'base64' as const, label: 'BASE64', sub: 'Data URI', icon: FileCode, color: 'cyan' },
-            { type: 'csv' as const, label: 'CSV', sub: 'Table', icon: Table, color: 'emerald' },
-            { type: 'json' as const, label: 'JSON', sub: 'Data', icon: FileCode, color: 'amber' },
-          ].map((sample) => {
-            const Icon = sample.icon;
-            return (
-              <button
-                key={sample.type}
-                onClick={() => loadSample(sample.type)}
-                id={`sample-btn-${sample.type}`}
-                className={`p-2.5 rounded-xl border text-left transition-all group cursor-pointer ${
-                  isDark
-                    ? 'bg-slate-900/70 hover:bg-slate-800/90 border-slate-800 hover:border-indigo-500/40'
-                    : 'bg-white hover:bg-slate-50 border-slate-200 hover:border-indigo-300 shadow-xs'
-                }`}
-              >
-                <div
-                  className={`w-6 h-6 rounded-lg flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform ${
-                    sample.color === 'blue'
-                      ? 'bg-blue-500/10 text-blue-500'
-                      : sample.color === 'purple'
-                      ? 'bg-purple-500/10 text-purple-500'
-                      : sample.color === 'emerald'
-                      ? 'bg-emerald-500/10 text-emerald-500'
-                      : sample.color === 'teal'
-                      ? 'bg-teal-500/10 text-teal-500'
-                      : sample.color === 'rose'
-                      ? 'bg-rose-500/10 text-rose-500'
-                      : sample.color === 'cyan'
-                      ? 'bg-cyan-500/10 text-cyan-500'
-                      : 'bg-amber-500/10 text-amber-500'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </div>
-                <p
-                  className={`text-xs font-semibold group-hover:text-indigo-600 transition-colors ${
-                    isDark ? 'text-slate-200' : 'text-slate-800'
-                  }`}
-                >
-                  {sample.label}
-                </p>
-                <p
-                  className={`text-[10px] ${
-                    isDark ? 'text-slate-500' : 'text-slate-400'
-                  }`}
-                >
-                  {sample.sub}
-                </p>
-              </button>
-            );
-          })}
         </div>
       </div>
+
     </div>
   );
 };

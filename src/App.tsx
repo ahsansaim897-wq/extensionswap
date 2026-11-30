@@ -29,7 +29,6 @@ const WorkingConcepts = lazy(() => import('./components/WorkingConcepts').then(m
 import {
   ShieldCheck,
   Zap,
-  Sparkles,
   ArrowRight,
   Layers,
   FileCheck2,
@@ -329,23 +328,6 @@ export default function App() {
   };
 
   // Bulk set target extension
-  const handleBulkSetTarget = (targetExt: string) => {
-    setQueue((prev) =>
-      prev.map((item) => {
-        const targets = getSupportedTargets(item.originalExtension);
-        if (targets.includes(targetExt)) {
-          return {
-            ...item,
-            targetExtension: targetExt,
-            status: 'idle',
-            error: undefined,
-            result: undefined,
-          };
-        }
-        return item;
-      })
-    );
-  };
 
   // Download all completed files as a ZIP archive
   const handleDownloadZip = async () => {
@@ -392,23 +374,12 @@ export default function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4 border transition-colors ${
-              isDark
-                ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-300 shadow-inner shadow-indigo-500/10'
-                : 'bg-indigo-50 border-indigo-200 text-indigo-700'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
-            <span>100% FREE • No Sign-Up • 100% Client-Side</span>
-          </div>
-
           <h1
             className={`text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4 ${
               isDark ? 'text-white' : 'text-slate-900'
             }`}
           >
-            <span className="text-emerald-600 dark:text-emerald-400">FREE</span> — Convert Any File Extension <br className="hidden sm:inline" />
+            <span className="text-emerald-600 dark:text-emerald-400">FREE</span> — Convert Any File Extension <br />
             <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent">
               Privately In Your Browser
             </span>
@@ -419,7 +390,7 @@ export default function App() {
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}
           >
-            Free instant format transcoding for JPG, PNG, WebP, HEIC, TIFF, PDF, CSV, JSON and audio — free forever, no limits on conversions. No server uploads, zero queue wait times, and 1-click batch ZIP export. Max 50 MB per file.
+            Convert JPG, PNG, WebP, HEIC, PDF, CSV and JSON — free and private. Your files never leave your browser.
           </p>
         </div>
 
@@ -451,7 +422,6 @@ export default function App() {
                   onConvertAll={handleConvertAll}
                   onDownloadZip={handleDownloadZip}
                   onClearCompleted={handleClearCompleted}
-                  onBulkSetTarget={handleBulkSetTarget}
                   isConverting={isConverting}
                 />
               )}
@@ -567,9 +537,23 @@ export default function App() {
           <WorkingConcepts />
         </Suspense>
 
+        <ArticlesSection />
+
         <FaqSection />
 
-        <ArticlesSection />
+        {/* SEO copy: what this converter is, who it is for, and how to use it */}
+        <section className="max-w-3xl mx-auto mt-16 px-4 sm:px-0">
+          <h2 className={`text-2xl font-extrabold text-center mb-4 ${isDark ? 'text-white' : 'text-slate-900'}`}>Free online file converter — no upload, no sign-up</h2>
+          <p className={`text-sm leading-relaxed mb-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            ExtensionSwap is a free file converter that runs entirely in your browser. Convert HEIC photos from your iPhone to JPG, PNG images to WebP, JPG files to PDF, multi-page PDFs to JPG or PNG, and CSV tables to JSON — without uploading anything to a server. Your files never leave your device, so private photos and documents stay private.
+          </p>
+          <p className={`text-sm leading-relaxed mb-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            To convert a file, drop it above, pick the format you need, and click Convert. You can convert many files at once and download them together as one ZIP file. The converter supports more than 25 formats across images, documents, data and audio, with a 50 MB limit per file. There is no account to create, no queue to wait in, and no cost — every conversion is free, forever.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            It is made for anyone who needs a quick format change: designers sharing images, students turning documents into PDFs, and anyone moving data between CSV and JSON. If you are unsure which format to pick, the guides below explain each one in plain language.
+          </p>
+        </section>
 
         {/* AdSense: in-feed ad after the guide, before the footer */}
         <AdSlot slot="after-guide" format="rectangle" label="Advertisement" />
@@ -577,42 +561,81 @@ export default function App() {
 
       {/* Footer */}
       <footer
-        className={`border-t py-6 mt-16 transition-colors ${
+        className={`border-t mt-16 transition-colors ${
           isDark
-            ? 'border-slate-800/80 bg-slate-950/60 text-slate-500'
-            : 'border-slate-200 bg-white text-slate-500'
+            ? 'border-slate-800/80 bg-slate-950/60 text-slate-400'
+            : 'border-slate-200 bg-slate-50 text-slate-500'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2">
-            <span className={`font-semibold ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
-              ExtensionSwap
-            </span>
-            <span>•</span>
-            <span>Client-Side File Extension Converter</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 ring-1 ring-indigo-400/20">
+                <span className="text-white text-base leading-none">⇄</span>
+              </div>
+              <span className={`font-bold text-base tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                ExtensionSwap
+              </span>
+            </div>
+            <p className="text-sm leading-relaxed">
+              A free file converter that runs entirely in your browser. Files are processed on your device and are never uploaded to a server.
+            </p>
+            <p className="mt-3 text-sm font-semibold text-emerald-500">
+              100% Free Forever • No sign-up required
+            </p>
+            <p className="mt-2 text-sm">
+              <a href="mailto:creatorsofficaltakes@gmail.com" className="hover:text-indigo-500 transition-colors">creatorsofficaltakes@gmail.com</a>
+            </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setIsExplorerOpen(true)}
-              className={`transition-colors cursor-pointer ${
-                isDark ? 'text-slate-400 hover:text-indigo-400' : 'text-slate-600 hover:text-indigo-600'
-              }`}
-            >
-              Supported Extensions Matrix
-            </button>
-            <span>•</span>
-            <a href="/articles.html" className="hover:text-indigo-600">Articles</a>
-            <span>•</span>
-            <a href="/privacy-policy.html" className="hover:text-indigo-600">Privacy Policy</a>
-            <span>•</span>
-            <a href="/terms.html" className="hover:text-indigo-600">Terms</a>
-            <span>•</span>
-            <a href="/about.html" className="hover:text-indigo-600">About</a>
-            <span>•</span>
-            <a href="/contact.html" className="hover:text-indigo-600">Contact</a>
-            <span>•</span>
-            <span>100% Free Forever • No sign-up required</span>
+          {/* Popular conversions */}
+          <div>
+            <h3 className={`text-sm font-bold mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>Popular conversions</h3>
+            <ul className="space-y-2 text-sm">
+              <li><a href="/jpg-to-png.html" className="hover:text-indigo-500 transition-colors">JPG to PNG</a></li>
+              <li><a href="/png-to-jpg.html" className="hover:text-indigo-500 transition-colors">PNG to JPG</a></li>
+              <li><a href="/heic-to-jpg.html" className="hover:text-indigo-500 transition-colors">HEIC to JPG</a></li>
+              <li><a href="/pdf-to-jpg.html" className="hover:text-indigo-500 transition-colors">PDF to JPG</a></li>
+              <li><a href="/png-to-webp.html" className="hover:text-indigo-500 transition-colors">PNG to WebP</a></li>
+              <li><a href="/csv-to-json.html" className="hover:text-indigo-500 transition-colors">CSV to JSON</a></li>
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h3 className={`text-sm font-bold mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>Resources</h3>
+            <ul className="space-y-2 text-sm">
+              <li><a href="/articles.html" className="hover:text-indigo-500 transition-colors">Articles</a></li>
+              <li><a href="/about.html" className="hover:text-indigo-500 transition-colors">About</a></li>
+              <li><a href="/contact.html" className="hover:text-indigo-500 transition-colors">Contact</a></li>
+              <li>
+                <button
+                  onClick={() => setIsExplorerOpen(true)}
+                  className="hover:text-indigo-500 transition-colors cursor-pointer"
+                >
+                  Supported Extensions Matrix
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className={`text-sm font-bold mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>Legal</h3>
+            <ul className="space-y-2 text-sm">
+              <li><a href="/privacy-policy.html" className="hover:text-indigo-500 transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms.html" className="hover:text-indigo-500 transition-colors">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className={`border-t ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <span>© 2026 ExtensionSwap — Free forever, no sign-up.</span>
+            <a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer">
+              <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="255" height="55" />
+            </a>
           </div>
         </div>
       </footer>

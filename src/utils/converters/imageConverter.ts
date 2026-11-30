@@ -229,7 +229,7 @@ async function convertPdfToImages(file: File, baseName: string, ext: string, opt
       } else if (ext === 'base64') {
         resolve(new Blob([canvas.toDataURL('image/png')], { type: 'text/plain' }));
       } else {
-        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PDF page export failed'))), mime, options.imageQuality ?? 0.9);
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PDF page export failed'))), mime, options.imageQuality ?? 1.0);
       }
     });
     const pageExt = ext === 'base64' ? 'txt' : ext === 'jpeg' ? 'jpg' : ext;
@@ -313,7 +313,7 @@ export async function convertImage(
   let finalBlob: Blob;
   let mimeType = 'image/png';
   let outFilename = `${baseName}.${ext}`;
-  const quality = options.imageQuality ?? 0.9;
+  const quality = options.imageQuality ?? 1.0;
 
   // 1. PNG
   if (ext === 'png') {
@@ -373,7 +373,7 @@ export async function convertImage(
       unit: 'px',
       format: [targetWidth, targetHeight],
     });
-    const imgData = canvas.toDataURL('image/jpeg', options.imageQuality ?? 0.92);
+    const imgData = canvas.toDataURL('image/jpeg', options.imageQuality ?? 1.02);
     pdf.addImage(imgData, 'JPEG', 0, 0, targetWidth, targetHeight);
     const pdfArrayBuffer = pdf.output('arraybuffer');
     finalBlob = new Blob([pdfArrayBuffer], { type: 'application/pdf' });

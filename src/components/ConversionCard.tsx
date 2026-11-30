@@ -22,6 +22,7 @@ import {
   Eye,
   Trash2,
   RefreshCw,
+  ArrowLeftRight,
   CheckCircle2,
   AlertCircle,
   ArrowRight,
@@ -55,7 +56,6 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
   const isJpg = targetExt === 'jpg' || targetExt === 'jpeg';
   const isPng = targetExt === 'png';
   const isWebp = targetExt === 'webp';
-  const hasQualitySlider = isJpg || isPng || isWebp;
 
   const isImage = item.category === 'image';
   const isData = item.category === 'data';
@@ -276,149 +276,6 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
           </div>
         </div>
 
-        {/* Quality & File Size Optimization Range Slider for JPEG and PNG */}
-        {hasQualitySlider && (
-          <div
-            id={`quality-tuning-${item.id}`}
-            className={`p-3 sm:p-3.5 rounded-xl border flex flex-col gap-2.5 transition-colors ${
-              isDark
-                ? 'bg-slate-950/50 border-slate-800/80'
-                : 'bg-slate-50/80 border-slate-200'
-            }`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <div
-                  className={`w-6 h-6 rounded-lg flex items-center justify-center border ${
-                    isDark
-                      ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
-                      : 'bg-indigo-50 text-indigo-600 border-indigo-200'
-                  }`}
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <span
-                    className={`text-xs font-semibold ${
-                      isDark ? 'text-slate-200' : 'text-slate-900'
-                    }`}
-                  >
-                    {isPng
-                      ? 'PNG Quality & Size Optimization'
-                      : isWebp
-                      ? 'WebP Quality & Compression'
-                      : 'JPEG Quality & Compression'}
-                  </span>
-                  <span
-                    className={`text-[11px] ml-2 hidden sm:inline ${
-                      isDark ? 'text-slate-400' : 'text-slate-500'
-                    }`}
-                  >
-                    {isPng
-                      ? 'Optimize palette quantization & DEFLATE compression'
-                      : 'Optimize compression ratio to reduce file size'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Quality value & compression level pill */}
-              <div className="flex items-center gap-2">
-                <span
-                  className={`text-[10px] px-2 py-0.5 rounded-full font-medium border ${
-                    (item.options.imageQuality ?? 0.9) >= 0.95
-                      ? 'bg-purple-500/10 text-purple-600 dark:text-purple-300 border-purple-500/30'
-                      : (item.options.imageQuality ?? 0.9) >= 0.75
-                      ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-500/30'
-                      : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-500/30'
-                  }`}
-                >
-                  {(item.options.imageQuality ?? 0.9) >= 0.95
-                    ? (isPng ? 'Lossless / Maximum Fidelity' : 'Maximum Quality')
-                    : (item.options.imageQuality ?? 0.9) >= 0.75
-                    ? 'Balanced (Recommended)'
-                    : 'Max Compression (Smallest File)'}
-                </span>
-
-                <span
-                  className={`font-mono text-xs font-bold px-2 py-0.5 rounded border ${
-                    isDark
-                      ? 'text-indigo-300 bg-slate-900 border-slate-800'
-                      : 'text-indigo-700 bg-white border-slate-200'
-                  }`}
-                >
-                  {Math.round((item.options.imageQuality ?? 0.9) * 100)}%
-                </span>
-              </div>
-            </div>
-
-            {/* Slider track and quick presets */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <div className="flex-1 flex items-center gap-2.5">
-                <span
-                  className={`text-[10px] font-medium shrink-0 ${
-                    isDark ? 'text-slate-500' : 'text-slate-400'
-                  }`}
-                >
-                  10% (Smaller)
-                </span>
-                <input
-                  type="range"
-                  min="0.1"
-                  max="1.0"
-                  step="0.05"
-                  value={item.options.imageQuality ?? 0.9}
-                  onChange={(e) =>
-                    onOptionsChange(item.id, { imageQuality: parseFloat(e.target.value) })
-                  }
-                  disabled={item.status === 'converting'}
-                  id={`quality-slider-${item.id}`}
-                  className={`w-full h-1.5 rounded-lg appearance-none cursor-pointer accent-indigo-600 disabled:opacity-50 ${
-                    isDark ? 'bg-slate-800' : 'bg-slate-200'
-                  }`}
-                  title={`${isPng ? 'PNG' : 'JPEG'} Quality: ${Math.round((item.options.imageQuality ?? 0.9) * 100)}%`}
-                />
-                <span
-                  className={`text-[10px] font-medium shrink-0 ${
-                    isDark ? 'text-slate-500' : 'text-slate-400'
-                  }`}
-                >
-                  100% (High Res)
-                </span>
-              </div>
-
-              {/* Quick Preset Buttons */}
-              <div className="flex items-center gap-1 shrink-0 self-end sm:self-center">
-                {[
-                  { label: '60%', value: 0.6, tip: 'Compact' },
-                  { label: '80%', value: 0.8, tip: 'Balanced' },
-                  { label: '90%', value: 0.9, tip: 'High' },
-                  { label: '100%', value: 1.0, tip: 'Max' },
-                ].map((preset) => {
-                  const isActive = Math.abs((item.options.imageQuality ?? 0.9) - preset.value) < 0.03;
-                  return (
-                    <button
-                      key={preset.label}
-                      type="button"
-                      disabled={item.status === 'converting'}
-                      onClick={() => onOptionsChange(item.id, { imageQuality: preset.value })}
-                      id={`btn-preset-${preset.label.replace('%', '')}-${item.id}`}
-                      className={`px-2 py-0.5 text-[10px] rounded-md font-medium border transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                          : isDark
-                          ? 'bg-slate-900 text-slate-400 hover:text-slate-200 border-slate-800 hover:border-slate-700'
-                          : 'bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:bg-slate-100'
-                      }`}
-                      title={`Quick set to ${preset.label} (${preset.tip})`}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Options drawer (Collapsible) */}
         {showOptions && (
@@ -430,38 +287,8 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
             }`}
           >
             {/* Image options */}
-            {(isImage || hasQualitySlider) && (
+            {isImage && (
               <>
-                {['jpg', 'jpeg', 'webp', 'png'].includes(item.targetExtension) && (
-                  <div>
-                    <div
-                      className={`flex justify-between mb-1 font-medium ${
-                        isDark ? 'text-slate-300' : 'text-slate-700'
-                      }`}
-                    >
-                      <span>{item.targetExtension.toUpperCase()} Quality</span>
-                      <span className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
-                        {Math.round((item.options.imageQuality ?? 0.9) * 100)}%
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="0.1"
-                      max="1.0"
-                      step="0.05"
-                      value={item.options.imageQuality ?? 0.9}
-                      onChange={(e) =>
-                        onOptionsChange(item.id, { imageQuality: parseFloat(e.target.value) })
-                      }
-                      className="w-full accent-indigo-600 cursor-pointer"
-                    />
-                    <p className={`text-[10px] mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-                      {item.targetExtension === 'png'
-                        ? 'Quantizes color levels to minimize PNG file size.'
-                        : 'Adjusts compression to minimize file size.'}
-                    </p>
-                  </div>
-                )}
 
                 {['jpg', 'jpeg', 'bmp'].includes(item.targetExtension) && (
                   <div>
@@ -677,7 +504,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
 
             {item.status === 'converting' && (
               <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium flex items-center gap-1.5">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                <ArrowLeftRight className="w-3.5 h-3.5 animate-spin" />
                 Converting extension to .{item.targetExtension}...
               </span>
             )}
@@ -758,7 +585,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
                 <button
                   onClick={() => triggerDownload(item.result!.blob, item.result!.filename)}
                   id={`btn-download-${item.id}`}
-                  className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-emerald-600/20 transition-all active:scale-95 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -770,7 +597,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
                 id={`btn-retry-${item.id}`}
                 className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
+                <ArrowLeftRight className="w-3.5 h-3.5" />
                 <span>Retry</span>
               </button>
             ) : (
@@ -778,9 +605,9 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
                 onClick={() => onConvertSingle(item.id)}
                 disabled={item.status === 'converting'}
                 id={`btn-convert-${item.id}`}
-                className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/20 transition-all active:scale-95 cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${item.status === 'converting' ? 'animate-spin' : ''}`} />
+                <ArrowLeftRight className={`w-3.5 h-3.5 ${item.status === 'converting' ? 'animate-spin' : ''}`} />
                 <span>Convert</span>
               </button>
             )}

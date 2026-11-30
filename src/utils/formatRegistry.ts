@@ -1,7 +1,7 @@
 import { FormatCategory, FormatDefinition, PresetConversion, ConversionOptions } from '../types';
 
 export const DEFAULT_OPTIONS: ConversionOptions = {
-  imageQuality: 0.9,
+  imageQuality: 1.0,
   maintainAspectRatio: true,
   backgroundColor: '#ffffff',
   grayscale: false,
