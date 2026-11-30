@@ -59,7 +59,6 @@ export interface QueueItem {
   progress: number; // 0 to 100
   error?: string;
   options: ConversionOptions;
-  previewUrl?: string;
   result?: ConvertedResult;
   timestamp: number;
 }
@@ -72,20 +71,13 @@ export interface PresetConversion {
   description: string;
 }
 
-export interface SavedJob {
+export interface SessionRecent {
   id: string;
   originalName: string;
-  originalExtension: string;
-  originalSize: number;
   targetExtension: string;
   convertedFilename: string;
   convertedSize: number;
-  category: FormatCategory;
   timestamp: number;
-  options: ConversionOptions;
-  mimeType: string;
-  dataUrl?: string;
-  textContent?: string;
-  canRedownload: boolean;
+  blob: Blob;
 }
 

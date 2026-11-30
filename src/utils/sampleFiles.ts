@@ -200,7 +200,7 @@ Convert files seamlessly between **JPG, PNG, WEBP, HEIC, TIFF, SVG, BASE64 and P
 ## Key Highlights
 - **100% Client-Side**: No file leaves your device.
 - **Batch Processing**: Convert multiple items concurrently.
-- **Local Storage Persistence**: Re-download recent jobs instantly.
+- **Session History**: Recent conversions stay in this tab until you close it.
 `;
   const blob = new Blob([mdContent], { type: 'text/markdown' });
   return new File([blob], 'conversion_guide.md', { type: 'text/markdown' });

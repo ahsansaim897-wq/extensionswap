@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { QueueItem, ConversionOptions, SavedJob } from './types';
+import { QueueItem, ConvertedResult, SessionRecent } from './types';
 import {
   extractFileExtension,
   getFileCategory,
@@ -13,17 +13,11 @@ import {
 } from './utils/formatRegistry';
 import { processConversion, triggerDownload } from './utils/converters';
 import { bundleConvertedFilesToZip, unpackZipFile } from './utils/converters/archiveConverter';
-import {
-  getSavedJobs,
-  saveConversionJob,
-  recreateFileFromJob,
-} from './utils/historyStorage';
 import { Navbar } from './components/Navbar';
 import { DropZone } from './components/DropZone';
 import { ConversionCard } from './components/ConversionCard';
 import { GlobalToolbar } from './components/GlobalToolbar';
 import { RecentJobs } from './components/RecentJobs';
-import { PreviewModal } from './components/PreviewModal';
 import { FormatExplorerModal } from './components/FormatExplorerModal';
 const WorkingConcepts = lazy(() => import('./components/WorkingConcepts').then(m => ({ default: m.WorkingConcepts })));
 import {
@@ -47,9 +41,8 @@ export default function App() {
 
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [isConverting, setIsConverting] = useState(false);
-  const [previewItem, setPreviewItem] = useState<QueueItem | null>(null);
   const [isExplorerOpen, setIsExplorerOpen] = useState(false);
-  const [recentJobs, setRecentJobs] = useState<SavedJob[]>(() => getSavedJobs());
+  const [recentJobs, setRecentJobs] = useState<SessionRecent[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const [toolHint, setToolHint] = useState<string | null>(null);
   useEffect(() => {
@@ -108,10 +101,6 @@ export default function App() {
             const ext = extractFileExtension(uFile.name);
             const category = getFileCategory(ext);
             const target = getDefaultTarget(ext, category);
-            let previewUrl: string | undefined;
-            if (category === 'image') {
-              previewUrl = URL.createObjectURL(uFile);
-            }
 
             newItems.push({
               id: `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
@@ -123,7 +112,6 @@ export default function App() {
               status: 'idle',
               progress: 0,
               options: { ...DEFAULT_CONVERSION_OPTIONS },
-              previewUrl,
               timestamp: Date.now(),
             });
           }
@@ -136,10 +124,6 @@ export default function App() {
       const ext = extractFileExtension(file.name);
       const category = getFileCategory(ext);
       const target = getDefaultTarget(ext, category);
-      let previewUrl: string | undefined;
-      if (category === 'image') {
-        previewUrl = URL.createObjectURL(file);
-      }
 
       newItems.push({
         id: `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
@@ -151,7 +135,6 @@ export default function App() {
         status: 'idle',
         progress: 0,
         options: { ...DEFAULT_CONVERSION_OPTIONS },
-        previewUrl,
         timestamp: Date.now(),
       });
     }
@@ -169,34 +152,12 @@ export default function App() {
     );
   };
 
-  const handleOptionsChange = (id: string, options: Partial<ConversionOptions>) => {
-    setQueue((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              options: { ...item.options, ...options },
-              status: 'idle',
-              error: undefined,
-            }
-          : item
-      )
-    );
-  };
-
   const handleRemove = (id: string) => {
-    setQueue((prev) => {
-      const item = prev.find((i) => i.id === id);
-      if (item?.previewUrl) {
-        URL.revokeObjectURL(item.previewUrl);
-      }
-      return prev.filter((i) => i.id !== id);
-    });
+    setQueue((prev) => prev.filter((i) => i.id !== id));
   };
 
   const handleClearQueue = () => {
     queue.forEach((item) => {
-      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
       if (item.result?.dataUrl) URL.revokeObjectURL(item.result.dataUrl);
     });
     setQueue([]);
@@ -204,6 +165,20 @@ export default function App() {
 
   const handleClearCompleted = () => {
     setQueue((prev) => prev.filter((i) => i.status !== 'completed'));
+  };
+
+  // Keep finished conversions for this session only (in memory, max 9)
+  const addSessionRecent = (item: QueueItem, result: ConvertedResult) => {
+    const recent: SessionRecent = {
+      id: `${item.id}-${Date.now()}`,
+      originalName: item.name,
+      targetExtension: item.targetExtension,
+      convertedFilename: result.filename,
+      convertedSize: result.size,
+      timestamp: Date.now(),
+      blob: result.blob,
+    };
+    setRecentJobs((prev) => [recent, ...prev].slice(0, 9));
   };
 
   // Convert a single item
@@ -221,10 +196,8 @@ export default function App() {
         prev.map((i) => (i.id === id ? { ...i, status: 'completed', result } : i))
       );
 
-      // Persist to localStorage (last 5 jobs)
-      saveConversionJob({ ...item, result }).then((updated) => {
-        setRecentJobs(updated);
-      });
+      // Remember for this session only
+      addSessionRecent(item, result);
 
     } catch (err: any) {
       console.error('Conversion error:', err);
@@ -256,9 +229,8 @@ export default function App() {
           prev.map((i) => (i.id === item.id ? { ...i, status: 'completed', result } : i))
         );
 
-        // Persist to localStorage
-        const updated = await saveConversionJob({ ...item, result });
-        setRecentJobs(updated);
+        // Remember for this session only
+        addSessionRecent(item, result);
       } catch (err: any) {
         console.error(`Conversion failed for ${item.name}:`, err);
         setQueue((prev) =>
@@ -279,45 +251,6 @@ export default function App() {
       spread: 60,
       origin: { y: 0.8 },
     });
-  };
-
-  // Re-process a saved job from localStorage back into the active queue
-  const handleReprocessJob = async (job: SavedJob) => {
-    try {
-      const reconstructedFile = await recreateFileFromJob(job);
-      if (!reconstructedFile) {
-        alert('File data is not stored in cache. Please drop the original file to re-process.');
-        return;
-      }
-
-      const ext = job.originalExtension || extractFileExtension(reconstructedFile.name);
-      const category = job.category || getFileCategory(ext);
-      let previewUrl: string | undefined;
-      if (category === 'image') {
-        previewUrl = URL.createObjectURL(reconstructedFile);
-      }
-
-      const newItem: QueueItem = {
-        id: `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
-        file: reconstructedFile,
-        name: job.originalName || reconstructedFile.name,
-        originalExtension: ext,
-        category,
-        targetExtension: job.targetExtension,
-        status: 'idle',
-        progress: 0,
-        options: { ...job.options },
-        previewUrl,
-        timestamp: Date.now(),
-      };
-
-      setQueue((prev) => [newItem, ...prev]);
-
-      // Scroll to queue
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (err) {
-      console.error('Failed to reconstruct file from saved job:', err);
-    }
   };
 
   const handleScrollToRecent = () => {
@@ -437,29 +370,14 @@ export default function App() {
               {/* Active Queue List */}
               {queue.length > 0 ? (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between px-1">
-                    <h3
-                      className={`text-sm font-bold uppercase tracking-wider ${
-                        isDark ? 'text-slate-300' : 'text-slate-700'
-                      }`}
-                    >
-                      Conversion Queue ({queue.length})
-                    </h3>
-                    <span className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                      Configure target extensions & click Convert
-                    </span>
-                  </div>
-
                   <div className="grid grid-cols-1 gap-3.5">
                     {queue.map((item) => (
                       <ConversionCard
                         key={item.id}
                         item={item}
                         onUpdateTarget={handleUpdateTarget}
-                        onOptionsChange={handleOptionsChange}
                         onConvertSingle={handleConvertSingle}
                         onRemove={handleRemove}
-                        onOpenPreview={(i) => setPreviewItem(i)}
                       />
                     ))}
                   </div>
@@ -523,12 +441,8 @@ export default function App() {
                 </div>
               )}
 
-              {/* Recent Conversions (Saved in localStorage) */}
-              <RecentJobs
-                recentJobs={recentJobs}
-                onJobsChange={setRecentJobs}
-                onReprocessJob={handleReprocessJob}
-              />
+              {/* Recent Conversions (this session only) */}
+              <RecentJobs recentJobs={recentJobs} />
             </div>
         </div>
 
@@ -641,11 +555,6 @@ export default function App() {
       </footer>
 
       {/* Modals */}
-      <PreviewModal
-        item={previewItem}
-        onClose={() => setPreviewItem(null)}
-      />
-
       <FormatExplorerModal
         isOpen={isExplorerOpen}
         onClose={() => setIsExplorerOpen(false)}
