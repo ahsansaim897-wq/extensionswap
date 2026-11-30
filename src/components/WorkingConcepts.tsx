@@ -194,7 +194,6 @@ export const WorkingConcepts: React.FC = () => {
                   >
                     {study.sourceFormat} → {study.targetFormat}
                   </span>
-                  <span>{study.title}</span>
                 </button>
               );
             })}
