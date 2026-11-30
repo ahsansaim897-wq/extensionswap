@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: 'Does converting reduce image quality?',
-    a: 'JPG and WebP are lossy, but this converter always uses full quality (100%), so you get maximum detail. PNG and TIFF are lossless.',
+    a: 'JPG uses full quality (100%) and PNG and TIFF are lossless, so you keep maximum detail. WebP uses high quality (85%) — it looks the same to the eye, but the file is much smaller.',
   },
 ];
 
@@ -62,7 +62,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className={`w-full max-w-5xl mx-auto mt-16 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+      className={`w-full max-w-4xl mx-auto mt-16 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
       id="faq-section"
     >
       <h2 className={`text-3xl sm:text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>

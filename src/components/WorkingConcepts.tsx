@@ -100,7 +100,7 @@ const CASE_STUDIES: ConversionCaseStudy[] = [
   },
   {
     id: 'svg-to-png',
-    title: 'Vector SVG to 4K High-DPI PNG',
+    title: 'Vector SVG to High-Resolution PNG',
     sourceFormat: 'SVG',
     targetFormat: 'PNG',
     category: 'Vector Graphics',
@@ -111,13 +111,13 @@ const CASE_STUDIES: ConversionCaseStudy[] = [
     durationMs: 95,
     highlights: [
       'Smooth sub-pixel antialiasing',
-      'Configurable canvas resolution rasterization',
+      'High-resolution rasterization (up to 2048px)',
       'Clean alpha channel preservation',
       'Ready for social media banners and non-vector apps',
     ],
     originalVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80',
     convertedVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80',
-    description: 'Renders XML vector definitions onto arbitrary canvas resolutions, producing crisp, pixel-perfect raster graphics with zero jagged edges.',
+    description: 'Renders XML vector definitions onto a high-resolution canvas (up to 2048px on the longest side), producing crisp, pixel-perfect raster graphics with zero jagged edges.',
   },
 ];
 

@@ -10,6 +10,13 @@ const UTIF: typeof import('utif') = (UTIFModule as any).default || UTIFModule;
 const heic2any: (options: any) => Promise<Blob | Blob[]> =
   (heic2anyModule as any).default || heic2anyModule;
 
+// WebP is encoded at high quality (85%) instead of near-lossless (100%):
+// visually identical, but typically 25–40% smaller. JPG stays at full
+// quality and PNG stays lossless, so this cap applies to WebP only.
+const WEBP_QUALITY = 0.85;
+// SVG renders are capped so huge vectors don't produce giant PNGs.
+const SVG_MAX_LONGEST_SIDE = 2048;
+
 // Helper to create an HTMLImageElement from a standard Blob/File
 export function loadImageFromFile(file: File | Blob): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -282,6 +289,18 @@ export async function convertImage(
     targetWidth = Math.round(targetHeight * ratio);
   }
 
+  // SVG → PNG: cap the render size (longest side ≤ 2048px) unless the user
+  // set explicit resize options, so large vectors don't produce huge PNGs.
+  // Small SVGs are never upscaled.
+  if (sourceExt === 'svg' && !options.resizeWidth && !options.resizeHeight) {
+    const longestSide = Math.max(targetWidth, targetHeight);
+    if (longestSide > SVG_MAX_LONGEST_SIDE) {
+      const scale = SVG_MAX_LONGEST_SIDE / longestSide;
+      targetWidth = Math.round(targetWidth * scale);
+      targetHeight = Math.round(targetHeight * scale);
+    }
+  }
+
   const canvas = document.createElement('canvas');
   canvas.width = targetWidth;
   canvas.height = targetHeight;
@@ -346,11 +365,13 @@ export async function convertImage(
       canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('JPG export failed'))), 'image/jpeg', quality);
     });
   }
-  // 3. WEBP
+  // 3. WEBP — encoded at high quality (85%), never higher: at quality 1.0
+  // canvas WebP is near-lossless, so outputs were often as big as (or bigger
+  // than) the source JPG. 85% looks the same and is typically 25–40% smaller.
   else if (ext === 'webp') {
     mimeType = 'image/webp';
     finalBlob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('WebP export failed'))), 'image/webp', quality);
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('WebP export failed'))), 'image/webp', Math.min(quality, WEBP_QUALITY));
     });
   }
   // 4. AVIF — REMOVED: browsers cannot honestly encode AVIF; a WebP file named .avif would mislead users.

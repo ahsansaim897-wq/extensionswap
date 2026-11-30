@@ -329,7 +329,7 @@ export const POPULAR_PRESETS: PresetConversion[] = [
   { from: 'heic', to: 'jpg', title: 'HEIC to JPG', category: 'image', description: 'Convert Apple iPhone HEIC photos to universal JPG format' },
   { from: 'heic', to: 'png', title: 'HEIC to PNG', category: 'image', description: 'Convert HEIC images to crisp transparent PNG format' },
   { from: 'jpg', to: 'png', title: 'JPG to PNG', category: 'image', description: 'Convert JPEG to lossless PNG format with transparent canvas readiness' },
-  { from: 'png', to: 'jpg', title: 'PNG to JPG', category: 'image', description: 'Reduce image file size with adjustable compression quality' },
+  { from: 'png', to: 'jpg', title: 'PNG to JPG', category: 'image', description: 'Reduce image file size with high-quality compression' },
   { from: 'png', to: 'webp', title: 'PNG to WebP', category: 'image', description: 'Compress images up to 80% smaller while keeping crisp details for web' },
   { from: 'svg', to: 'png', title: 'SVG to PNG', category: 'image', description: 'Rasterize SVG vector illustrations to high-res PNG' },
   { from: 'tiff', to: 'png', title: 'TIFF to PNG', category: 'image', description: 'Decode raw/print TIFF graphics to universal web PNG' },
