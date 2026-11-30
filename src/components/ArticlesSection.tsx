@@ -175,7 +175,7 @@ export const ArticlesSection: React.FC = () => {
               {a.desc}
             </p>
             <span
-              className={`mt-auto inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-all duration-300 ${
+              className={`mt-auto self-start inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-all duration-300 ${
                 isDark
                   ? 'border-indigo-500/40 text-indigo-300 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-violet-600 group-hover:text-white group-hover:border-transparent group-hover:shadow-lg group-hover:shadow-indigo-500/30'
                   : 'border-indigo-300 text-indigo-600 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-violet-600 group-hover:text-white group-hover:border-transparent group-hover:shadow-lg group-hover:shadow-indigo-500/30'
