@@ -217,7 +217,7 @@ export const WorkingConcepts: React.FC = () => {
                       {selectedCaseStudy.category}
                     </span>
                     <span className={`text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                      Processed in {selectedCaseStudy.durationMs}ms
+                      Processed in{' '}{selectedCaseStudy.durationMs}ms
                     </span>
                   </div>
                   <h3

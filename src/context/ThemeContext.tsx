@@ -10,8 +10,8 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'light',
-  isDark: false,
+  theme: 'dark',
+  isDark: true,
   toggleTheme: () => {},
   setTheme: () => {},
 });
@@ -22,8 +22,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const saved = localStorage.getItem('extensionswap_theme');
       if (saved === 'dark' || saved === 'light') return saved;
     } catch {}
-    // Default to light theme as requested
-    return 'light';
+    // Default to dark theme
+    return 'dark';
   });
 
   const isDark = theme === 'dark';

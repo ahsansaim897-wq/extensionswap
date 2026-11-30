@@ -379,7 +379,7 @@ export default function App() {
               isDark ? 'text-white' : 'text-slate-900'
             }`}
           >
-            <span className="text-emerald-600 dark:text-emerald-400">FREE</span> — Convert Any File Extension <br />
+            <span className="text-emerald-600 dark:text-emerald-400">FREE</span>{' — '}Convert Any File Extension <br />
             <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent">
               Privately In Your Browser
             </span>

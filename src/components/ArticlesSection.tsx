@@ -124,13 +124,13 @@ export const ArticlesSection: React.FC = () => {
           <div
             key={a.href}
             style={{ transitionDelay: `${i * 70}ms` }}
-            className={`transition-all duration-500 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+            className={`h-full transition-all duration-500 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
           >
           <a
             href={a.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
+            className={`group flex flex-col h-full rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
               isDark
                 ? 'border-slate-800 bg-slate-900/60 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-500/10'
                 : 'border-slate-200 bg-white hover:border-indigo-400 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10'
@@ -161,14 +161,14 @@ export const ArticlesSection: React.FC = () => {
               </h3>
             </div>
             <p
-              className={`text-sm leading-relaxed ${
+              className={`text-sm leading-relaxed mb-4 ${
                 isDark ? 'text-slate-400' : 'text-slate-600'
               }`}
             >
               {a.desc}
             </p>
             <span
-              className={`mt-4 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-all duration-300 ${
+              className={`mt-auto inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-all duration-300 ${
                 isDark
                   ? 'border-indigo-500/40 text-indigo-300 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-violet-600 group-hover:text-white group-hover:border-transparent group-hover:shadow-lg group-hover:shadow-indigo-500/30'
                   : 'border-indigo-300 text-indigo-600 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-violet-600 group-hover:text-white group-hover:border-transparent group-hover:shadow-lg group-hover:shadow-indigo-500/30'
