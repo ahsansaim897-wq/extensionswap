@@ -466,8 +466,14 @@ export default function App() {
               100% Free Forever • No sign-up required
             </p>
             <p className="mt-2 text-sm">
-              <a href="mailto:creatorsofficaltakes@gmail.com" className="hover:text-indigo-500 transition-colors">creatorsofficaltakes@gmail.com</a>
+              <a href="mailto:extensionswap@gmail.com" className="hover:text-indigo-500 transition-colors">extensionswap@gmail.com</a>
             </p>
+            <a
+              href="mailto:extensionswap@gmail.com"
+              className="mt-3 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:opacity-90 transition-opacity"
+            >
+              Contact Support
+            </a>
           </div>
 
           {/* Popular conversions */}

@@ -7,7 +7,7 @@ That is deliberate: no invalid impressions before approval, no empty ad boxes.
 - [ ] Deploy the site on a real domain (Vercel / Netlify, free tier is fine).
   Domain is already set to `https://extensionswap.online/` in `index.html`, `public/sitemap.xml`,
   `public/robots.txt` and every landing page in `public/*.html` with your real domain.
-- [x] Contact email is set to `creatorsofficaltakes@gmail.com` in `public/privacy-policy.html` and
+- [x] Contact email is set to `extensionswap@gmail.com` in `public/privacy-policy.html` and
   `public/contact.html` with your real contact email.
 - [ ] Check the site has real content: the converter, the 12 landing pages
   (`/heic-to-jpg.html` etc.), FAQ, About, Privacy, Terms and Contact.
