@@ -10,10 +10,12 @@ const UTIF: typeof import('utif') = (UTIFModule as any).default || UTIFModule;
 const heic2any: (options: any) => Promise<Blob | Blob[]> =
   (heic2anyModule as any).default || heic2anyModule;
 
-// WebP is encoded at high quality (85%) instead of near-lossless (100%):
-// visually identical, but typically 25–40% smaller. JPG stays at full
-// quality and PNG stays lossless, so this cap applies to WebP only.
+// WebP is encoded at high quality (85%) and JPG at high quality (92%)
+// instead of near-lossless (100%): visually identical, but typically
+// 25–40% smaller for WebP and ~70% smaller for JPG. PNG stays lossless,
+// so these caps apply to WebP and JPG only.
 const WEBP_QUALITY = 0.85;
+const JPG_QUALITY = 0.92;
 // SVG renders are capped so huge vectors don't produce giant PNGs.
 const SVG_MAX_LONGEST_SIDE = 2048;
 
@@ -307,8 +309,8 @@ export async function convertImage(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable');
 
-  // Handle background color for formats that do not support transparency (JPG, JPEG, BMP)
-  if (ext === 'jpg' || ext === 'jpeg' || ext === 'bmp') {
+  // Handle background color for formats that do not support transparency (JPG, JPEG, BMP, Base64-as-JPEG)
+  if (ext === 'jpg' || ext === 'jpeg' || ext === 'bmp' || ext === 'base64' || ext === 'txt') {
     ctx.fillStyle = options.backgroundColor || '#ffffff';
     ctx.fillRect(0, 0, targetWidth, targetHeight);
   }
@@ -358,11 +360,13 @@ export async function convertImage(
       canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG export failed'))), 'image/png');
     });
   }
-  // 2. JPG / JPEG
+  // 2. JPG / JPEG — encoded at high quality (92%), never higher: at quality
+  // 1.0 canvas JPEG is near-lossless, so a 1 MB HEIC photo became a ~13 MB
+  // JPG. 92% looks the same and is typically ~70% smaller.
   else if (ext === 'jpg' || ext === 'jpeg') {
     mimeType = 'image/jpeg';
     finalBlob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('JPG export failed'))), 'image/jpeg', quality);
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('JPG export failed'))), 'image/jpeg', Math.min(quality, JPG_QUALITY));
     });
   }
   // 3. WEBP — encoded at high quality (85%), never higher: at quality 1.0
@@ -386,7 +390,8 @@ export async function convertImage(
     finalBlob = new Blob([new Uint8Array(tiffBuffer)], { type: 'image/tiff' });
   }
   // 7. SVG — REMOVED: the old code embedded a PNG inside an .svg file; that is not a real vector conversion.
-  // 8. PDF
+  // 8. PDF — the photo is embedded as a JPEG, capped at high quality (92%)
+  // like JPG export: a full-quality embed made PDFs balloon the same way.
   else if (ext === 'pdf') {
     mimeType = 'application/pdf';
     const pdf = new jsPDF({
@@ -394,15 +399,17 @@ export async function convertImage(
       unit: 'px',
       format: [targetWidth, targetHeight],
     });
-    const imgData = canvas.toDataURL('image/jpeg', options.imageQuality ?? 1.02);
+    const imgData = canvas.toDataURL('image/jpeg', Math.min(options.imageQuality ?? 1.0, JPG_QUALITY));
     pdf.addImage(imgData, 'JPEG', 0, 0, targetWidth, targetHeight);
     const pdfArrayBuffer = pdf.output('arraybuffer');
     finalBlob = new Blob([pdfArrayBuffer], { type: 'application/pdf' });
   }
-  // 9. BASE64 / TXT
+  // 9. BASE64 / TXT — encoded as a JPEG (92%) data URL, not PNG: a PNG
+  // data URL of a 12 MP photo is ~33 MB of text; JPEG 92% is ~4 MB and
+  // still a valid embeddable image. Transparency becomes white, like JPG.
   else if (ext === 'base64' || ext === 'txt') {
     mimeType = 'text/plain';
-    const dataUrl = canvas.toDataURL('image/png');
+    const dataUrl = canvas.toDataURL('image/jpeg', Math.min(quality, JPG_QUALITY));
     finalBlob = new Blob([dataUrl], { type: 'text/plain' });
     outFilename = `${baseName}_base64.txt`;
   }

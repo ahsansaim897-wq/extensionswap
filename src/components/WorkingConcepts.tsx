@@ -179,17 +179,17 @@ export const WorkingConcepts: React.FC = () => {
                 <button
                   key={study.id}
                   onClick={() => setSelectedCaseStudy(study)}
-                  className={`px-6 py-3.5 rounded-xl text-base font-semibold border transition-all cursor-pointer flex items-center gap-2 ${
+                  className={`px-5 py-3 rounded-xl text-sm font-semibold border transition-all cursor-pointer flex items-center gap-2 ${
                     isSelected
                       ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/20'
                       : isDark
-                      ? 'bg-slate-900/80 text-slate-100 border-slate-800 hover:border-slate-700 hover:text-white'
-                      : 'bg-white text-slate-900 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                      ? 'bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                      : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
                   <span
-                    className={`font-mono text-base font-bold px-3 py-1.5 rounded ${
-                      isSelected ? 'bg-black/30 text-white' : isDark ? 'bg-slate-800 text-slate-100' : 'bg-slate-100 text-slate-900'
+                    className={`font-mono text-base px-3 py-1.5 rounded ${
+                      isSelected ? 'bg-black/30' : isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'
                     }`}
                   >
                     {study.sourceFormat} → {study.targetFormat}
@@ -294,7 +294,7 @@ export const WorkingConcepts: React.FC = () => {
               {/* Right Visual Showcase */}
               <div className="lg:col-span-7 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                  <span className={`text-sm font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     High-Resolution Conversion Preview
                   </span>
                   {/* View mode toggle */}

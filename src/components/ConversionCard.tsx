@@ -82,9 +82,9 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
             </div>
           </div>
 
-          {/* Done pill — middle of the row, only when completed */}
-          {item.status === 'completed' && item.result && (
-            <span className="mx-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+          {/* Done badge in the middle of the row */}
+          {item.status === 'completed' && (
+            <span className="inline-flex items-center gap-1.5 self-center sm:self-auto shrink-0 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
               Done
             </span>
@@ -94,7 +94,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
           <div className="flex items-center gap-2 flex-wrap">
             <label
               htmlFor={`select-target-${item.id}`}
-              className={`text-sm font-medium ${
+              className={`text-xs font-medium ${
                 isDark ? 'text-slate-400' : 'text-slate-500'
               }`}
             >
@@ -106,7 +106,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
               onChange={(e) => onUpdateTarget(item.id, e.target.value)}
               disabled={item.status === 'converting'}
               id={`select-target-${item.id}`}
-              className={`bg-transparent text-base font-bold focus:outline-none cursor-pointer uppercase border rounded-lg px-3 py-2.5 ${
+              className={`bg-transparent text-sm font-bold focus:outline-none cursor-pointer uppercase border rounded-lg px-3 py-2.5 ${
                 isDark
                   ? 'text-indigo-300 border-slate-700'
                   : 'text-indigo-600 border-slate-300'
@@ -131,18 +131,18 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
               <button
                 onClick={() => triggerDownload(item.result!.blob, item.result!.filename)}
                 id={`btn-download-${item.id}`}
-                className="px-5 py-3 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-base font-semibold flex items-center gap-2 shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
               >
-                <Download className="w-5 h-5" />
+                <Download className="w-4 h-4" />
                 <span>Download</span>
               </button>
             ) : item.status === 'error' ? (
               <button
                 onClick={() => onConvertSingle(item.id)}
                 id={`btn-retry-${item.id}`}
-                className="px-5 py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-base font-semibold flex items-center gap-2 transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
               >
-                <ArrowLeftRight className="w-5 h-5" />
+                <ArrowLeftRight className="w-4 h-4" />
                 <span>Retry</span>
               </button>
             ) : (
@@ -150,9 +150,9 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
                 onClick={() => onConvertSingle(item.id)}
                 disabled={item.status === 'converting'}
                 id={`btn-convert-${item.id}`}
-                className="px-5 py-3 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 text-white text-base font-semibold flex items-center gap-2 shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 text-white text-sm font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/40 active:scale-95 cursor-pointer"
               >
-                <ArrowLeftRight className={`w-5 h-5 ${item.status === 'converting' ? 'animate-spin' : ''}`} />
+                <ArrowLeftRight className={`w-4 h-4 ${item.status === 'converting' ? 'animate-spin' : ''}`} />
                 <span>Convert</span>
               </button>
             )}
@@ -162,7 +162,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
               onClick={() => onRemove(item.id)}
               disabled={item.status === 'converting'}
               id={`btn-remove-${item.id}`}
-              className={`p-3 rounded-xl border transition-colors cursor-pointer ${
+              className={`p-2.5 rounded-xl border transition-colors cursor-pointer ${
                 isDark
                   ? 'bg-slate-800/60 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border-slate-700/60'
                   : 'bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border-slate-200'

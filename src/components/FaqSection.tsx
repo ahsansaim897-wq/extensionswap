@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: 'Does converting reduce image quality?',
-    a: 'JPG uses full quality (100%) and PNG and TIFF are lossless, so you keep maximum detail. WebP uses high quality (85%) — it looks the same to the eye, but the file is much smaller.',
+    a: 'JPG uses high quality (92%) — it looks the same to the eye, but the file is much smaller than a full-quality export. PNG and TIFF are lossless, so you keep maximum detail. WebP uses high quality (85%) for the same reason.',
   },
 ];
 

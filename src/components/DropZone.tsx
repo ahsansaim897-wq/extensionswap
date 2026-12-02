@@ -126,7 +126,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
           </div>
           <div>
             <p
-              className={`text-lg font-semibold ${
+              className={`text-base font-semibold ${
                 isDark ? 'text-slate-200' : 'text-slate-900'
               }`}
             >
