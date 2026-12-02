@@ -19,11 +19,11 @@ That is deliberate: no invalid impressions before approval, no empty ad boxes.
 2. Wait for approval (usually a few days). Do **not** put ad code up before approval.
 
 ## 3. Turn ads on (after approval)
-1. In AdSense, copy your publisher ID: `ca-pub-XXXXXXXXXXXXXXXX`.
+1. In AdSense, copy your publisher ID: `ca-pub-8572285409814962`.
 2. Create ad units and note their slot IDs.
 3. Set the env var (locally in `.env.local`, in production in Vercel/Netlify):
    ```
-   VITE_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
+   VITE_ADSENSE_CLIENT=ca-pub-8572285409814962
    ```
 4. In `src/components/AdSlot.tsx` the slots are currently named
    `hero-leaderboard` and `after-guide`. Replace those strings with your
