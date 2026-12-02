@@ -2,7 +2,7 @@ import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { QueueItem } from '../types';
 import { formatBytes, getSupportedTargets } from '../utils/formatRegistry';
-import { triggerDownload } from '../utils/converters';
+import { triggerDownload } from '../utils/download';
 import {
   Download,
   Trash2,

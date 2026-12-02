@@ -25,7 +25,13 @@ export default defineConfig(() => {
         output: {
           manualChunks: {
             'vendor-react': ['react', 'react-dom'],
-            'vendor-pdf': ['jspdf', 'pdfjs-dist'],
+            // NOTE: no 'vendor-pdf' chunk on purpose. jspdf/pdfjs-dist used
+            // to be split into vendor-pdf, but Vite puts its __vite__preload
+            // runtime helper into that chunk and the homepage statically
+            // imports the helper — so the whole 893 KB chunk was downloaded
+            // on first load even though no PDF code runs until a conversion.
+            // Letting jspdf/pdfjs bundle into the lazy converter chunks
+            // keeps them off the first load entirely.
             'vendor-convert': ['heic2any', 'utif', 'jszip', 'papaparse', 'js-yaml'],
           },
         },

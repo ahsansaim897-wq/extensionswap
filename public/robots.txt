@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://extensionswap.online/sitemap.xml
+Sitemap: https://www.extensionswap.online/sitemap.xml

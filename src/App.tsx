@@ -11,8 +11,7 @@ import {
   getSupportedTargets,
   DEFAULT_CONVERSION_OPTIONS,
 } from './utils/formatRegistry';
-import { processConversion, triggerDownload } from './utils/converters';
-import { bundleConvertedFilesToZip, unpackZipFile } from './utils/converters/archiveConverter';
+import { triggerDownload } from './utils/download';
 import { Navbar } from './components/Navbar';
 import { DropZone } from './components/DropZone';
 import { ConversionCard } from './components/ConversionCard';
@@ -94,6 +93,7 @@ export default function App() {
       // Check if it's a zip archive that needs unpacking
       if (file.name.toLowerCase().endsWith('.zip')) {
         try {
+        const { unpackZipFile } = await import('./utils/converters/archiveConverter');
           const unpacked = await unpackZipFile(file);
           for (const uFile of unpacked) {
             const ext = extractFileExtension(uFile.name);
@@ -175,6 +175,7 @@ export default function App() {
     );
 
     try {
+      const { processConversion } = await import('./utils/converters');
       const result = await processConversion(item);
       setQueue((prev) =>
         prev.map((i) => (i.id === id ? { ...i, status: 'completed', result } : i))
@@ -205,6 +206,7 @@ export default function App() {
       );
 
       try {
+        const { processConversion } = await import('./utils/converters');
         const result = await processConversion(item);
         setQueue((prev) =>
           prev.map((i) => (i.id === item.id ? { ...i, status: 'completed', result } : i))
@@ -244,6 +246,7 @@ export default function App() {
     }));
 
     try {
+      const { bundleConvertedFilesToZip } = await import('./utils/converters/archiveConverter');
       const zipBlob = await bundleConvertedFilesToZip(filesToBundle, 'converted_files.zip');
       triggerDownload(zipBlob, 'converted_files.zip');
     } catch (err) {

@@ -1,8 +1,11 @@
 import { QueueItem, ConvertedResult } from '../../types';
 import { getFileCategory, extractFileExtension } from '../formatRegistry';
-import { convertImage } from './imageConverter';
-import { convertDataOrDoc } from './dataConverter';
-import { convertAudio } from './audioConverter';
+
+// NOTE: the converter modules are dynamically imported inside
+// processConversion (below) so their heavy libraries (heic2any, pdfjs,
+// jspdf, UTIF, JSZip) are NOT in the first-load bundle. They download only
+// when the user actually converts a file — before that, the homepage loads
+// ~1.6 MB less JavaScript.
 
 export async function processConversion(item: QueueItem): Promise<ConvertedResult> {
   const ext = (item.originalExtension || extractFileExtension(item.file.name)).toLowerCase();
@@ -24,24 +27,17 @@ export async function processConversion(item: QueueItem): Promise<ConvertedResul
 
   // If source is an image format, OR if source is PDF converting to an image/base64 format
   if (category === 'image' || (ext === 'pdf' && imageTargets.includes(target) && target !== 'txt')) {
+    const { convertImage } = await import('./imageConverter');
     return await convertImage(item.file, target, item.options);
   } else if (category === 'audio') {
+    const { convertAudio } = await import('./audioConverter');
     return await convertAudio(item.file, target, item.options);
   } else if (category === 'data' || category === 'document') {
+    const { convertDataOrDoc } = await import('./dataConverter');
     return await convertDataOrDoc(item.file, ext, target, item.options);
   } else {
     // Fallback: try as data/document
+    const { convertDataOrDoc } = await import('./dataConverter');
     return await convertDataOrDoc(item.file, ext, target, item.options);
   }
-}
-
-export function triggerDownload(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

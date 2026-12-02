@@ -1,16 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { UploadCloud, FileUp, Link as LinkIcon, Sparkles, Image, Table, FileCode, Music, FileText, Layers } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import {
-  createSampleJpg,
-  createSamplePng,
-  createSampleSvg,
-  createSampleTiff,
-  createSamplePdf,
-  createSampleBase64,
-  createSampleCsv,
-  createSampleJson,
-} from '../utils/sampleFiles';
 
 interface DropZoneProps {
   onFilesAdded: (files: File[]) => void;
