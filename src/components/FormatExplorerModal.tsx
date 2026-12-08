@@ -88,6 +88,7 @@ export const FormatExplorerModal: React.FC<FormatExplorerModalProps> = ({
           <button
             onClick={onClose}
             id="btn-close-explorer"
+            aria-label="Close format explorer"
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
               isDark
                 ? 'text-slate-400 hover:text-white hover:bg-slate-800'

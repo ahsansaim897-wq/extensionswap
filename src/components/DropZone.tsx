@@ -86,6 +86,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
+        aria-label="Upload files"
         className={`p-6 border-2 border-dashed rounded-xl cursor-pointer transition-all duration-200 flex flex-col items-center justify-center text-center gap-3 ${
           isDragOver
             ? isDark
@@ -103,6 +104,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
           multiple
           className="hidden"
           id="file-upload-input-compact"
+          aria-label="Upload files"
         />
         <div className="flex flex-col items-center gap-1">
           <div
@@ -149,6 +151,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
         id="dropzone-container"
+        aria-label="Upload files"
         className={`w-full p-12 sm:p-16 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-300 relative group overflow-hidden ${
           isDragOver
             ? isDark
@@ -175,6 +178,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesAdded, isCompact = fa
           multiple
           className="hidden"
           id="file-upload-input-main"
+          aria-label="Upload files"
         />
 
         <div className="relative z-10 flex flex-col items-center text-center">

@@ -309,7 +309,7 @@ export default function App() {
         {notice && (
           <div className="max-w-2xl mx-auto mb-6 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-sm flex items-start justify-between gap-3">
             <span>{notice}</span>
-            <button onClick={() => setNotice(null)} className="font-bold cursor-pointer">×</button>
+            <button onClick={() => setNotice(null)} className="font-bold cursor-pointer" aria-label="Dismiss notice">×</button>
           </div>
         )}
 

@@ -106,6 +106,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
               onChange={(e) => onUpdateTarget(item.id, e.target.value)}
               disabled={item.status === 'converting'}
               id={`select-target-${item.id}`}
+              aria-label={`Output format for ${item.name}`}
               className={`bg-transparent text-sm font-bold focus:outline-none cursor-pointer uppercase border rounded-lg px-3 py-2.5 ${
                 isDark
                   ? 'text-indigo-300 border-slate-700'
@@ -162,6 +163,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
               onClick={() => onRemove(item.id)}
               disabled={item.status === 'converting'}
               id={`btn-remove-${item.id}`}
+              aria-label={`Remove ${item.name}`}
               className={`p-2.5 rounded-xl border transition-colors cursor-pointer ${
                 isDark
                   ? 'bg-slate-800/60 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border-slate-700/60'

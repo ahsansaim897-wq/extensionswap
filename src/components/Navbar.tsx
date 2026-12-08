@@ -67,6 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={toggleTheme}
             id="btn-toggle-theme"
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
               isDark
                 ? 'text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border-slate-800'
@@ -91,6 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={onScrollToConcepts}
               id="btn-nav-concepts"
+              aria-label="How it works"
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 isDark
                   ? 'text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border-slate-800'
@@ -106,6 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={onOpenExplorer}
             id="btn-format-explorer"
+            aria-label="Browse supported format conversions"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
               isDark
                 ? 'text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border-slate-800'
