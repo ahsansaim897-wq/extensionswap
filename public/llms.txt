@@ -1,0 +1,41 @@
+# ExtensionSwap — Free File Converter
+
+> ExtensionSwap is a free online file converter that runs entirely in your
+> browser. Files are converted locally on the user's device and are never
+> uploaded to a server. No sign-up, no cost, no account needed.
+
+## What it does
+
+Convert files between 25+ formats across images, documents, data and audio.
+Drop one file or many at once, pick a target format for each, convert them
+all together and download everything as a single ZIP file.
+
+- Images: JPG, PNG, WebP, HEIC, TIFF, SVG, AVIF, BMP, GIF, ICO
+- Documents: PDF (including multi-page PDF to images, up to 20 pages)
+- Data: CSV, JSON, YAML, TXT, XML, Markdown, HTML, TSV, Base64
+- Audio: MP3, WAV, OGG
+
+## Key facts
+
+- Free forever — every conversion is free, with no sign-up.
+- 100% client-side — files never leave the browser.
+- 50 MB maximum per file.
+- Batch conversion with ZIP download.
+- JPG output quality capped at 92%, WebP at 85%; PNG and TIFF are lossless.
+
+## Links
+
+- Homepage: https://www.extensionswap.online/
+- HEIC to JPG: https://www.extensionswap.online/heic-to-jpg.html
+- JPG to WebP: https://www.extensionswap.online/jpg-to-webp.html
+- PNG to WebP: https://www.extensionswap.online/png-to-webp.html
+- JPG to PDF: https://www.extensionswap.online/jpg-to-pdf.html
+- PNG to PDF: https://www.extensionswap.online/png-to-pdf.html
+- PDF to JPG: https://www.extensionswap.online/pdf-to-jpg.html
+- WebP to JPG: https://www.extensionswap.online/webp-to-jpg.html
+- CSV to JSON: https://www.extensionswap.online/csv-to-json.html
+- All conversion pages: https://www.extensionswap.online/sitemap.xml
+
+## Contact
+
+- Email: extensionswap@gmail.com
