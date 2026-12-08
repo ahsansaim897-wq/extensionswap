@@ -523,9 +523,20 @@ export default function App() {
         <div className={`border-t ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <span>© 2026 ExtensionSwap — Free forever, no sign-up.</span>
-            <a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer">
-              <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="255" height="55" />
-            </a>
+            <div className="flex items-center gap-3 flex-wrap">
+              <a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer">
+                <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="255" height="55" />
+              </a>
+              <a href="https://mozolist.com/launch/extensionswap" target="_blank" rel="noopener">
+                <img src="https://mozolist.com/badge?theme=light" alt="Featured on mozolist" width="153" height="54" style={{ height: 36, width: 'auto' }} />
+              </a>
+              <a href="https://tinylaunch.com" target="_blank" rel="noopener">
+                <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" style={{ height: 36, width: 'auto' }} />
+              </a>
+              <a href="https://fazier.com" target="_blank">
+                <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge" style={{ height: 36, width: 'auto' }} />
+              </a>
+            </div>
           </div>
         </div>
       </footer>
