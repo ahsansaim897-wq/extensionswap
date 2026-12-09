@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: 'Why can I not convert to AVIF, MP3 or SVG?',
-    a: 'Browsers cannot honestly encode those formats from a web page. Some converters return a different format with a renamed extension — we removed those options instead of misleading you. Real AVIF, MP3 and vector SVG export need a server encoder, which is on the roadmap.',
+    a: 'Browsers cannot honestly encode those formats from a web page. Some converters return a different format with a renamed extension — we removed those options instead of misleading you. Real AVIF, MP3 and vector SVG export need a server encoder.',
   },
   {
     q: 'Can I convert many files at once?',
