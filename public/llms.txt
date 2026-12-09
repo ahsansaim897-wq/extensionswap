@@ -25,17 +25,17 @@ all together and download everything as a single ZIP file.
 
 ## Links
 
-- Homepage: https://www.extensionswap.online/
-- HEIC to JPG: https://www.extensionswap.online/heic-to-jpg.html
-- JPG to WebP: https://www.extensionswap.online/jpg-to-webp.html
-- PNG to WebP: https://www.extensionswap.online/png-to-webp.html
-- JPG to PDF: https://www.extensionswap.online/jpg-to-pdf.html
-- PNG to PDF: https://www.extensionswap.online/png-to-pdf.html
-- PDF to JPG: https://www.extensionswap.online/pdf-to-jpg.html
-- WebP to JPG: https://www.extensionswap.online/webp-to-jpg.html
-- CSV to JSON: https://www.extensionswap.online/csv-to-json.html
-- All conversion pages: https://www.extensionswap.online/sitemap.xml
+- [ExtensionSwap home](https://www.extensionswap.online/): Free file converter — convert files in your browser with no upload or sign-up.
+- [HEIC to JPG](https://www.extensionswap.online/heic-to-jpg.html): Convert HEIC photos from iPhone to JPG free in your browser.
+- [JPG to WebP](https://www.extensionswap.online/jpg-to-webp.html): Convert JPG images to WebP free in your browser.
+- [PNG to WebP](https://www.extensionswap.online/png-to-webp.html): Convert PNG images to WebP free in your browser.
+- [JPG to PDF](https://www.extensionswap.online/jpg-to-pdf.html): Convert JPG images to PDF free in your browser.
+- [PNG to PDF](https://www.extensionswap.online/png-to-pdf.html): Convert PNG images to PDF free in your browser.
+- [PDF to JPG](https://www.extensionswap.online/pdf-to-jpg.html): Convert PDF pages to JPG images free in your browser.
+- [WebP to JPG](https://www.extensionswap.online/webp-to-jpg.html): Convert WebP images to JPG free in your browser.
+- [CSV to JSON](https://www.extensionswap.online/csv-to-json.html): Convert CSV data to JSON free in your browser.
+- [All conversion pages](https://www.extensionswap.online/sitemap.xml): Sitemap listing every conversion, guide and article page.
 
 ## Contact
 
-- Email: extensionswap@gmail.com
+- [Contact by email](mailto:extensionswap@gmail.com): extensionswap@gmail.com — contact the site owner.
