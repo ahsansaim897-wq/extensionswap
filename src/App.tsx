@@ -533,9 +533,11 @@ export default function App() {
               <a href="https://tinylaunch.com" target="_blank" rel="noopener">
                 <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" style={{ height: 36, width: 'auto' }} />
               </a>
-              <a href="https://fazier.com" target="_blank">
-                <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge" style={{ height: 36, width: 'auto' }} />
-              </a>
+              <span style={{ background: '#0f172a', borderRadius: 8, padding: '3px 8px', display: 'inline-flex', alignItems: 'center' }}>
+                <a href="https://fazier.com" target="_blank">
+                  <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge" style={{ height: 36, width: 'auto' }} />
+                </a>
+              </span>
             </div>
           </div>
         </div>
