@@ -25,6 +25,7 @@ export const GlobalToolbar: React.FC<GlobalToolbarProps> = ({
   const totalCount = queue.length;
 
   const handleDownloadZipWithConfetti = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     confetti({
       particleCount: 80,
       spread: 70,
@@ -77,7 +78,7 @@ export const GlobalToolbar: React.FC<GlobalToolbarProps> = ({
           <button
             onClick={handleDownloadZipWithConfetti}
             id="btn-download-all-zip"
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center gap-2 shadow-md shadow-emerald-600/20 transition-all active:scale-95 cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm flex items-center gap-2 shadow-md shadow-emerald-700/20 transition-all active:scale-95 cursor-pointer"
           >
             <FolderArchive className="w-5 h-5" />
             <span>Download All as ZIP ({completedCount})</span>

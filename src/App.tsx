@@ -225,12 +225,14 @@ export default function App() {
 
     setIsConverting(false);
 
-    // Trigger celebration if all succeeded
-    confetti({
-      particleCount: 70,
-      spread: 60,
-      origin: { y: 0.8 },
-    });
+    // Trigger celebration if all succeeded (skip when reduced motion is preferred)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      confetti({
+        particleCount: 70,
+        spread: 60,
+        origin: { y: 0.8 },
+      });
+    }
   };
 
   // Bulk set target extension
@@ -257,7 +259,7 @@ export default function App() {
   const handleScrollToConcepts = () => {
     const el = document.getElementById('working-concepts-section');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   };
 
@@ -267,6 +269,8 @@ export default function App() {
         isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50/70 text-slate-800'
       }`}
     >
+      {/* Skip link (WCAG 2.4.1): first focusable element, visible on keyboard focus */}
+      <a href="#main-content" className="skip-link">Skip to content</a>
       {/* Header */}
       <Navbar
         onOpenExplorer={() => setIsExplorerOpen(true)}
@@ -276,7 +280,7 @@ export default function App() {
       />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
         <div className="text-center w-full mb-10">
           <h1
@@ -284,8 +288,8 @@ export default function App() {
               isDark ? 'text-white' : 'text-slate-900'
             }`}
           >
-            <span className="text-emerald-600 dark:text-emerald-400">FREE</span>{' — '}Convert Any File Extension <br />
-            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent">
+            <span className="text-emerald-700 dark:text-emerald-400">FREE</span>{' — '}Convert Any File Extension <br />
+            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-700 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent">
               Privately In Your Browser
             </span>
           </h1>
@@ -367,9 +371,9 @@ export default function App() {
                     <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 border border-blue-500/20">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <h4 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                       100% Private & Local
-                    </h4>
+                    </h3>
                     <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                       Your photos, spreadsheets, documents, and audio never touch external cloud servers. Conversion happens purely inside your web browser's memory.
                     </p>
@@ -385,9 +389,9 @@ export default function App() {
                     <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 border border-indigo-500/20">
                       <Zap className="w-5 h-5" />
                     </div>
-                    <h4 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                       Instant Batch Conversion
-                    </h4>
+                    </h3>
                     <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                       Drop multiple files at once, tune image quality or icon resolutions, and download all completed conversions in a single organized ZIP archive.
                     </p>
@@ -403,9 +407,9 @@ export default function App() {
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 border border-emerald-500/20">
                       <Layers className="w-5 h-5" />
                     </div>
-                    <h4 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                       All Extension Pathways
-                    </h4>
+                    </h3>
                     <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                       JPG, PNG, WEBP, ICO, BMP, SVG, PDF, CSV, TSV, JSON, YAML, XML, TXT, Markdown, HTML, WAV, and audio decoding supported out of the box.
                     </p>
@@ -417,7 +421,7 @@ export default function App() {
         </div>
 
         {/* Technical Guide & Working Concepts */}
-        <Suspense fallback={<div className="text-center text-sm text-slate-500 py-8">Loading guide…</div>}>
+        <Suspense fallback={<div className={`text-center text-sm py-8 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Loading guide…</div>}>
           <WorkingConcepts />
         </Suspense>
 
@@ -465,7 +469,7 @@ export default function App() {
             <p className="text-sm leading-relaxed">
               A free file converter that runs entirely in your browser. Files are processed on your device and are never uploaded to a server.
             </p>
-            <p className="mt-3 text-sm font-semibold text-emerald-500">
+            <p className="mt-3 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
               100% Free Forever • No sign-up required
             </p>
             <p className="mt-2 text-sm">
@@ -522,7 +526,10 @@ export default function App() {
 
         <div className={`border-t ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <span>© 2026 ExtensionSwap — Free forever, no sign-up.</span>
+            <div className="flex items-center gap-4 flex-wrap">
+              <span>© 2026 ExtensionSwap — Free forever, no sign-up.</span>
+              <a href="https://github.com/ahsansaim897-wq/extensionswap" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition-colors">GitHub</a>
+            </div>
             <div className="flex items-center gap-3 flex-wrap">
               <a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer">
                 <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="255" height="55" />
@@ -534,7 +541,7 @@ export default function App() {
                 <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" style={{ height: 36, width: 'auto' }} />
               </a>
               <span style={{ background: '#0f172a', borderRadius: 8, padding: '3px 8px', display: 'inline-flex', alignItems: 'center' }}>
-                <a href="https://fazier.com" target="_blank">
+                <a href="https://fazier.com" target="_blank" rel="noopener noreferrer">
                   <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge" style={{ height: 36, width: 'auto' }} />
                 </a>
               </span>

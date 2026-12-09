@@ -84,7 +84,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
 
           {/* Done badge in the middle of the row */}
           {item.status === 'completed' && (
-            <span className="inline-flex items-center gap-1.5 self-center sm:self-auto shrink-0 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 self-center sm:self-auto shrink-0 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
               Done
             </span>
@@ -167,7 +167,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
               className={`p-2.5 rounded-xl border transition-colors cursor-pointer ${
                 isDark
                   ? 'bg-slate-800/60 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border-slate-700/60'
-                  : 'bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border-slate-200'
+                  : 'bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border-slate-200'
               }`}
               title="Remove file"
             >
@@ -185,7 +185,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
         )}
 
         {item.status === 'error' && (
-          <p className="text-xs text-rose-500 font-medium flex items-center gap-1.5">
+          <p className="text-xs text-rose-600 dark:text-rose-400 font-medium flex items-center gap-1.5">
             <AlertCircle className="w-3.5 h-3.5" />
             {item.error || 'Conversion failed'}
           </p>

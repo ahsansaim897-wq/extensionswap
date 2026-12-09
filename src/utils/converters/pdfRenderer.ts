@@ -1,9 +1,8 @@
 import * as pdfjsLib from 'pdfjs-dist';
-
-// Configure worker
-if (typeof window !== 'undefined' && pdfjsLib.GlobalWorkerOptions) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs`;
-}
+// Worker is configured in pdfWorkerSetup.ts (locally bundled worker,
+// same-origin, CSP-safe) — imported here too so this module works
+// standalone if ever imported without imageConverter.ts.
+import './pdfWorkerSetup';
 
 export async function renderPdfToCanvas(file: File | Blob, pageNumber = 1): Promise<HTMLCanvasElement> {
   const arrayBuffer = await file.arrayBuffer();

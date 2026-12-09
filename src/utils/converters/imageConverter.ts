@@ -2,6 +2,9 @@ import { ConversionOptions, ConvertedResult } from '../../types';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist';
+// Configures the pdf.js worker (locally bundled, same-origin) before any
+// getDocument() call — see pdfWorkerSetup.ts.
+import './pdfWorkerSetup';
 import * as UTIFModule from 'utif';
 import heic2anyModule from 'heic2any';
 

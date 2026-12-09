@@ -240,7 +240,7 @@ export const WorkingConcepts: React.FC = () => {
                   }`}
                 >
                   <div>
-                    <span className="block text-[10px] text-slate-500 uppercase font-semibold">Original</span>
+                    <span className={`block text-[10px] uppercase font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Original</span>
                     <span
                       className={`font-mono text-sm font-bold ${
                         isDark ? 'text-slate-300' : 'text-slate-800'
@@ -250,13 +250,13 @@ export const WorkingConcepts: React.FC = () => {
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-slate-500 uppercase font-semibold">Converted</span>
-                    <span className="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className={`block text-[10px] uppercase font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Converted</span>
+                    <span className="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400">
                       {selectedCaseStudy.convertedSize}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-slate-500 uppercase font-semibold">Saved</span>
+                    <span className={`block text-[10px] uppercase font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Saved</span>
                     <span className="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">
                       {selectedCaseStudy.reductionPercentage > 0
                         ? `-${selectedCaseStudy.reductionPercentage}%`
@@ -285,7 +285,7 @@ export const WorkingConcepts: React.FC = () => {
                 </div>
 
                 <div className="pt-2">
-                  <span className="text-[11px] text-slate-500">
+                  <span className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     Engine: <strong className={isDark ? 'text-slate-300' : 'text-slate-800'}>{selectedCaseStudy.engine}</strong>
                   </span>
                 </div>
