@@ -125,15 +125,96 @@ body.light .comp-apply-menu button{color:#0f172a;border-color:#e2e8f0}
 body.light .comp-apply-menu button:hover{background:#f1f5f9;color:#0f172a}
 body.light .comp-badge.kept{background:#f1f5f9;color:#64748b}
 
+/* v71: homepage-matching restyle — hero, dropzone, buttons, sections, cards, FAQ */
+.comp-hero{text-align:center;padding:3.5rem 1rem .5rem;max-width:76rem;margin:0 auto}
+.comp-hero h1{font-size:3.5rem;line-height:1.08;font-weight:800;color:#f8fafc;margin:0;letter-spacing:-.02em}
+.comp-hero-free{color:#059669}
+.comp-hero-grad{background:linear-gradient(90deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.comp-hero-sub{max-width:720px;margin:1.25rem auto 0;font-size:1.1rem;line-height:1.6;color:#cbd5e1}
+body.light .comp-hero h1{color:#0f172a}
+body.light .comp-hero-sub{color:#475569}
+.comp-drop{padding:4rem 1.5rem;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:1.25rem}
+.comp-drop-icon{width:96px;height:96px;border-radius:1.25rem;background:#eef2ff;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+.comp-drop-title{font-size:2rem!important}
+.comp-choose{margin-top:1.25rem;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;font-weight:700;font-size:1rem;padding:0 1.75rem;height:48px;border:0;border-radius:.75rem;cursor:pointer;box-shadow:0 10px 15px -3px rgba(124,58,237,.35)}
+.comp-choose:hover{filter:brightness(1.06)}
+.comp-drop-terms{margin:.9rem 0 0;color:#64748b;font-size:.85rem}
+.comp-drop-terms a{color:#4f46e5}
+body.light .comp-drop{background:#fff;border-color:#cbd5e1}
+body.light .comp-drop-icon{background:#eef2ff}
+body.light .comp-drop-title{color:#0f172a}
+.comp-level{padding:1.25rem 1.5rem;border-radius:1rem}
+.comp-apply,.comp-apply-caret{background:linear-gradient(90deg,#7c3aed,#4f46e5);height:48px;box-shadow:0 10px 15px -3px rgba(124,58,237,.35);font-size:1rem}
+.comp-apply{padding:0 1.75rem;border-radius:.75rem 0 0 .75rem}
+.comp-apply-caret{border-radius:0 .75rem .75rem 0;padding:0 .9rem}
+.comp-apply:hover,.comp-apply-caret:hover{background:linear-gradient(90deg,#6d28d9,#4338ca)}
+.comp-section{margin:5rem 0 0}
+.comp-sec-head{text-align:center;margin-bottom:2.5rem}
+.comp-sec-head h2{font-size:2.25rem;line-height:1.15;font-weight:800;color:#f8fafc;margin:0}
+.comp-sec-sub{margin:1rem auto 0;font-size:1.05rem;color:#94a3b8;max-width:640px}
+body.light .comp-sec-head h2{color:#0f172a}
+body.light .comp-sec-sub{color:#475569}
+.comp-features{gap:1.25rem;margin:0}
+.comp-feature{border-radius:1rem;padding:1.5rem;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.comp-feature h3{font-size:1.125rem}
+.comp-feature p{font-size:.95rem}
+.comp-icon-tile{width:48px;height:48px;border-radius:.75rem;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+.comp-tile-violet{background:#ede9fe;color:#7c3aed}
+.comp-tile-blue{background:#dbeafe;color:#2563eb}
+.comp-tile-green{background:#dcfce7;color:#16a34a}
+.comp-tile-amber{background:#fef3c7;color:#d97706}
+body.light .comp-feature{background:#fff;border-color:#e2e8f0;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.comp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.comp-step{border:1px solid #1e293b;border-radius:1rem;background:#0f172a;padding:1.5rem;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.comp-step-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+.comp-step h3{margin:0 0 .4rem;color:#fff;font-size:1.125rem}
+.comp-step p{margin:0;color:#cbd5e1;font-size:.95rem}
+body.light .comp-step{background:#fff;border-color:#e2e8f0;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+body.light .comp-step h3{color:#0f172a}
+body.light .comp-step p{color:#475569}
+.comp-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.comp-card{display:block;border:1px solid #1e293b;border-radius:1rem;background:#0f172a;padding:1.25rem;text-decoration:none!important;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.comp-card:hover{border-color:#6366f1}
+.comp-card h3{margin:0 0 .4rem;color:#fff;font-size:1.25rem}
+.comp-card p{margin:0 0 .8rem;color:#cbd5e1;font-size:.95rem}
+.comp-card-link{color:#818cf8;font-weight:700;font-size:.95rem}
+body.light .comp-card{background:#fff;border-color:#e2e8f0;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+body.light .comp-card h3{color:#0f172a}
+body.light .comp-card p{color:#475569}
+body.light .comp-card-link{color:#4f46e5}
+.comp-faq{max-width:880px;margin:0 auto;display:grid;gap:.9rem}
+.comp-faq-item{border:1px solid #1e293b;border-radius:1rem;background:#0f172a;overflow:hidden}
+.comp-faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:none;border:0;color:#f8fafc;font-size:1.05rem;font-weight:600;text-align:left;padding:1.15rem 1.25rem;cursor:pointer;font-family:inherit}
+.comp-faq-chev{flex-shrink:0;color:#94a3b8;display:flex;transition:transform .2s}
+.comp-faq-item.open .comp-faq-chev{transform:rotate(180deg)}
+.comp-faq-a{padding:0 1.25rem 1.15rem;color:#cbd5e1;font-size:.98rem}
+.comp-faq-a p{margin:0}
+body.light .comp-faq-item{background:#fff;border-color:#e2e8f0}
+body.light .comp-faq-q{color:#0f172a}
+body.light .comp-faq-a{color:#475569}
+body.light .comp-faq-chev{color:#64748b}
+.comp-seo{margin:5rem 0 0;text-align:left}
+.comp-seo h2{font-size:1.5rem;font-weight:800;color:#f8fafc;margin:0 0 .8rem}
+.comp-seo p{color:#94a3b8;font-size:.98rem;margin:0 0 .8rem;max-width:75ch}
+body.light .comp-seo h2{color:#0f172a}
+body.light .comp-seo p{color:#475569}
+@media(max-width:900px){.comp-card-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.comp-hero h1{font-size:2.25rem}.comp-hero{padding-top:2rem}.comp-drop{min-height:0;padding:2.5rem 1rem}.comp-features{grid-template-columns:1fr}.comp-steps{grid-template-columns:1fr}.comp-card-grid{grid-template-columns:1fr}.comp-sec-head h2{font-size:1.75rem}.comp-section{margin-top:3.5rem}}
+
 </style>
 </head><body><a href="#main-content" class="skip-link">Skip to content</a>
 <header class="site-header"><div class="site-header-inner"><a class="brand" href="/" title="ExtensionSwap — Home"><span class="logo"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M18 24h26l-6-6M46 40H20l6 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ExtensionSwap</a><nav><a href="/">Converter</a><a href="/image-compressor.html">Compressor</a><a href="/articles.html">Articles</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav><div class="header-actions"><button class="header-btn" id="themeToggle" type="button">☀ Light</button><a class="header-btn" href="/#working-concepts-section">How It Works</a><a class="header-btn" href="/">Directory</a></div></div></header><main id="main-content">
-<p><a href="/">← ExtensionSwap — Free File Converter</a></p>
-<h1>Image Compressor</h1><p>Compress JPG, PNG and WebP images free in your browser. Shrink photos to a target file size or quality — no upload, no sign-up, no cost.</p>
+<section class="comp-hero">
+<h1><span class="comp-hero-free">FREE</span> — Compress Any Image<br><span class="comp-hero-grad">Privately In Your Browser</span></h1>
+<p class="comp-hero-sub">Shrink JPG, PNG and WebP images to any size or quality — free, in your browser. No upload, no sign-up.</p>
+</section>
 <div class="comp-tool" id="compTool">
 <div class="comp-drop" id="compDrop" tabindex="0" role="button" aria-label="Drop images to compress, or press Enter to choose files">
+<div class="comp-drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.92A6 6 0 0 1 19.5 10 3.5 3.5 0 0 1 18.5 17H7z"/><path d="M12 12v6"/><path d="M9.5 15.5 12 13l2.5 2.5"/></svg></div>
 <p class="comp-drop-title">Drop Your Images</p>
 <p class="comp-drop-sub">or click to choose — JPG, PNG, WebP, GIF, BMP, SVG · up to 50 MB each</p>
+<button class="comp-choose" id="compChooseBtn" type="button">Choose Images</button>
+<p class="comp-drop-terms">By uploading, you agree to our <a href="/terms.html">Terms</a></p>
 <p class="comp-drop-hint">Tip: you can also paste an image with Ctrl+V</p>
 <input type="file" id="compFileInput" accept="image/*" multiple hidden>
 </div>
@@ -158,27 +239,64 @@ body.light .comp-badge.kept{background:#f1f5f9;color:#64748b}
 <div class="comp-list" id="compList"></div>
 <p class="comp-summary" id="compSummary" hidden></p>
 </div>
-<div class="note"><strong>Private by design:</strong> images are compressed in your browser and never uploaded to a server. <a href="/privacy-policy.html">Privacy Policy</a></div>
-<h2>Why compress images?</h2>
+<section class="comp-section">
+<div class="comp-sec-head"><h2>Why compress images?</h2><p class="comp-sec-sub">Everything runs in your browser — your images never leave your device.</p></div>
 <div class="comp-features">
-<div class="comp-feature"><h3>Private by design</h3><p>Your images never leave your device. Compression runs fully in your browser — no upload, no account.</p></div>
-<div class="comp-feature"><h3>Hit a target size</h3><p>Set a max file size in KB — handy for uploads and forms that cap at 100 KB or 200 KB.</p></div>
-<div class="comp-feature"><h3>Never bigger</h3><p>If an image cannot shrink, the original is kept. A compressed file is never larger than the one you dropped.</p></div>
-<div class="comp-feature"><h3>Batch friendly</h3><p>Drop many images at once and compress them all with Apply to All, then download each one.</p></div>
+<div class="comp-feature"><div class="comp-icon-tile comp-tile-violet" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Private by design</h3><p>Your images never leave your device. Compression runs fully in your browser — no upload, no account.</p></div>
+<div class="comp-feature"><div class="comp-icon-tile comp-tile-blue" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></div><h3>Hit a target size</h3><p>Set a max file size in KB — handy for uploads and forms that cap at 100 KB or 200 KB.</p></div>
+<div class="comp-feature"><div class="comp-icon-tile comp-tile-green" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div><h3>Never bigger</h3><p>If an image cannot shrink, the original is kept. A compressed file is never larger than the one you dropped.</p></div>
+<div class="comp-feature"><div class="comp-icon-tile comp-tile-amber" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Batch friendly</h3><p>Drop many images at once and compress them all with Apply to All, then download each one.</p></div>
 </div>
-<h2>How to compress</h2><ol><li>Drop your images above — or click the box, or paste one with Ctrl+V (max 50 MB each).</li><li>Pick Quality or a Max File Size (KB), then click Apply — or Apply to All for the whole batch.</li><li>Compare the before and after, then download each compressed image.</li></ol>
-<h2>Related tools</h2><ul><li><a href="/jpg-to-webp.html">JPG to WebP</a></li><li><a href="/png-to-webp.html">PNG to WebP</a></li><li><a href="/webp-to-jpg.html">WebP to JPG</a></li><li><a href="/png-to-jpg.html">PNG to JPG</a></li><li><a href="/heic-to-jpg.html">HEIC to JPG</a></li><li><a href="/jpg-to-png.html">JPG to PNG</a></li></ul>
-<h2>Related guides</h2><ul><li><a href="/jpg-guide.html">JPG Guide</a></li><li><a href="/png-guide.html">PNG Guide</a></li><li><a href="/webp-guide.html">WebP Guide</a></li><li><a href="/heic-guide.html">HEIC Guide</a></li><li><a href="/tiff-guide.html">TIFF Guide</a></li><li><a href="/svg-guide.html">SVG Guide</a></li></ul>
-<h2>FAQ</h2>
-<p><strong>Is the Image Compressor free?</strong> Yes — free forever, no sign-up, no watermark, no limits on how many images you compress.</p>
-<p><strong>Are my images uploaded anywhere?</strong> No — compression is 100% client-side. Your images never leave your device.</p>
-<p><strong>What formats can I compress?</strong> JPG, PNG, WebP, GIF, BMP and SVG. HEIC and TIFF cannot be read by browsers — convert them first with the <a href="/heic-to-jpg.html">HEIC to JPG</a> or <a href="/tiff-to-jpg.html">TIFF to JPG</a> converter, then compress.</p>
-<p><strong>How much smaller will my image get?</strong> Photos usually shrink by 50–90%. Images that are already well optimized may barely shrink — the compressor never makes a file bigger; it keeps the original in that case.</p>
-<p><strong>What is the difference between Quality and Max File Size?</strong> Quality lets you pick the quality percent (lower means smaller). Max File Size lets you pick a target size in KB, and the compressor finds the quality that fits it.</p>
-<p><strong>Does compressing change my image dimensions?</strong> No — the width and height stay exactly the same. Only the file size shrinks.</p>
-<p><strong>Why does a PNG sometimes barely shrink?</strong> PNG is lossless, so re-saving it rarely helps. For PNGs the compressor automatically tries WebP, which is usually much smaller — and if nothing is smaller, it keeps your original file.</p>
-<p><strong>What is the file size limit?</strong> 50 MB per image, the same as the converter.</p>
-<p><a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+</section>
+<section class="comp-section">
+<div class="comp-sec-head"><h2>How to compress</h2><p class="comp-sec-sub">Three quick steps — no sign-up, no upload, no waiting.</p></div>
+<div class="comp-steps">
+<div class="comp-step"><div class="comp-step-num">1</div><h3>Drop your images</h3><p>Drop your images above — or click the box, or paste one with Ctrl+V (max 50 MB each).</p></div>
+<div class="comp-step"><div class="comp-step-num">2</div><h3>Pick a level</h3><p>Pick Quality or a Max File Size (KB), then click Apply — or Apply to All for the whole batch.</p></div>
+<div class="comp-step"><div class="comp-step-num">3</div><h3>Download</h3><p>Compare the before and after, then download each compressed image.</p></div>
+</div>
+</section>
+<section class="comp-section">
+<div class="comp-sec-head"><h2>Related tools</h2><p class="comp-sec-sub">More free tools that work the same way — in your browser.</p></div>
+<div class="comp-card-grid">
+<a class="comp-card" href="/jpg-to-webp.html"><h3>JPG to WebP</h3><p>Convert JPG images to WebP — much smaller files at the same quality.</p><span class="comp-card-link">Open tool →</span></a>
+<a class="comp-card" href="/png-to-webp.html"><h3>PNG to WebP</h3><p>Convert PNG images to WebP and cut file sizes without losing quality.</p><span class="comp-card-link">Open tool →</span></a>
+<a class="comp-card" href="/webp-to-jpg.html"><h3>WebP to JPG</h3><p>Convert WebP images back to JPG for apps that need the classic format.</p><span class="comp-card-link">Open tool →</span></a>
+<a class="comp-card" href="/png-to-jpg.html"><h3>PNG to JPG</h3><p>Convert PNG images to JPG — smaller files for photos and uploads.</p><span class="comp-card-link">Open tool →</span></a>
+<a class="comp-card" href="/heic-to-jpg.html"><h3>HEIC to JPG</h3><p>Convert iPhone HEIC photos to JPG, free in your browser.</p><span class="comp-card-link">Open tool →</span></a>
+<a class="comp-card" href="/jpg-to-png.html"><h3>JPG to PNG</h3><p>Convert JPG images to PNG with lossless quality and transparency.</p><span class="comp-card-link">Open tool →</span></a>
+</div>
+</section>
+<section class="comp-section">
+<div class="comp-sec-head"><h2>Related guides</h2><p class="comp-sec-sub">Plain-language guides to the image formats this compressor handles.</p></div>
+<div class="comp-card-grid">
+<a class="comp-card" href="/jpg-guide.html"><h3>JPG Guide</h3><p>Everything about JPG — quality, file sizes and when to use it.</p><span class="comp-card-link">Read guide →</span></a>
+<a class="comp-card" href="/png-guide.html"><h3>PNG Guide</h3><p>Everything about PNG — lossless quality, transparency and sizes.</p><span class="comp-card-link">Read guide →</span></a>
+<a class="comp-card" href="/webp-guide.html"><h3>WebP Guide</h3><p>Everything about WebP — the modern format that shrinks photos.</p><span class="comp-card-link">Read guide →</span></a>
+<a class="comp-card" href="/heic-guide.html"><h3>HEIC Guide</h3><p>Everything about HEIC — iPhone photos, quality and converting.</p><span class="comp-card-link">Read guide →</span></a>
+<a class="comp-card" href="/tiff-guide.html"><h3>TIFF Guide</h3><p>Everything about TIFF — print-quality images and large files.</p><span class="comp-card-link">Read guide →</span></a>
+<a class="comp-card" href="/svg-guide.html"><h3>SVG Guide</h3><p>Everything about SVG — scalable graphics for the web.</p><span class="comp-card-link">Read guide →</span></a>
+</div>
+</section>
+<section class="comp-section">
+<div class="comp-sec-head"><h2>FAQ</h2><p class="comp-sec-sub">Questions about compressing images, answered.</p></div>
+<div class="comp-faq">
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>Is the Image Compressor free?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>Yes — free forever, no sign-up, no watermark, no limits on how many images you compress.</p></div></div>
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>Are my images uploaded anywhere?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>No — compression is 100% client-side. Your images never leave your device.</p></div></div>
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>What formats can I compress?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>JPG, PNG, WebP, GIF, BMP and SVG. HEIC and TIFF cannot be read by browsers — convert them first with the <a href="/heic-to-jpg.html">HEIC to JPG</a> or <a href="/tiff-to-jpg.html">TIFF to JPG</a> converter, then compress.</p></div></div>
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>How much smaller will my image get?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>Photos usually shrink by 50–90%. Images that are already well optimized may barely shrink — the compressor never makes a file bigger; it keeps the original in that case.</p></div></div>
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>What is the difference between Quality and Max File Size?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>Quality lets you pick the quality percent (lower means smaller). Max File Size lets you pick a target size in KB, and the compressor finds the quality that fits it.</p></div></div>
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>Does compressing change my image dimensions?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>No — the width and height stay exactly the same. Only the file size shrinks.</p></div></div>
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>Why does a PNG sometimes barely shrink?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>PNG is lossless, so re-saving it rarely helps. For PNGs the compressor automatically tries WebP, which is usually much smaller — and if nothing is smaller, it keeps your original file.</p></div></div>
+<div class="comp-faq-item"><button class="comp-faq-q" type="button" aria-expanded="false"><span>What is the file size limit?</span><span class="comp-faq-chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="comp-faq-a" hidden><p>50 MB per image, the same as the converter.</p></div></div>
+</div>
+</section>
+<section class="comp-seo">
+<h2>Compress images online — free, private, no sign-up</h2>
+<p>ExtensionSwap's Image Compressor shrinks JPG, PNG and WebP photos right in your browser. Pick a quality percent or set a target file size in KB, and the compressor finds the smallest file it can — without ever making your image bigger.</p>
+<p>Because everything runs on your device, your photos are never uploaded to a server. There is no account, no watermark and no limit on how many images you compress — perfect for websites, online forms, emails and social posts that cap file sizes.</p>
+<p>Smaller images also load faster. A photo compressed from 2 MB to 200 KB keeps almost the same look while loading ten times faster on your website or in an email. Try it above — drop an image and compare the before and after.</p>
+</section>
 </main><footer class="site-footer"><div class="site-footer-inner"><div class="footer-col"><a class="brand" href="/"><span class="logo"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M18 24h26l-6-6M46 40H20l6 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ExtensionSwap</a><p class="footer-tag">A free file converter that runs entirely in your browser. Your files never leave your device.</p><p class="footer-free">✓ 100% Free Forever • No sign-up required</p><p class="footer-email"><a href="mailto:extensionswap@gmail.com">extensionswap@gmail.com</a></p><p class="footer-support"><a href="mailto:extensionswap@gmail.com" style="display:inline-block;margin-top:10px;padding:8px 16px;border-radius:8px;background:linear-gradient(to right,#4f46e5,#7c3aed);color:#fff;font-weight:600;font-size:14px;text-decoration:none;">Contact Support</a></p></div><div class="footer-col"><h3>Popular conversions</h3><a href="/jpg-to-png.html">JPG to PNG</a><a href="/png-to-jpg.html">PNG to JPG</a><a href="/heic-to-jpg.html">HEIC to JPG</a><a href="/pdf-to-jpg.html">PDF to JPG</a><a href="/png-to-webp.html">PNG to WebP</a><a href="/csv-to-json.html">CSV to JSON</a></div><div class="footer-col"><h3>Resources</h3><a href="/articles.html">Articles</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/">Supported Extensions Matrix</a></div><div class="footer-col"><h3>Legal</h3><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div></div><div class="footer-bottom"><span style="display:inline-flex;gap:1rem;align-items:center;flex-wrap:wrap">© 2026 ExtensionSwap — Free forever, no sign-up. <a href="https://github.com/ahsansaim897-wq/extensionswap" target="_blank" rel="noopener">GitHub</a></span><a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer"><img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="ExtensionSwap on Website Launches" width="255" height="55"></a><span style="display:inline-flex;gap:.75rem;align-items:center;flex-wrap:wrap"><a href="https://mozolist.com/launch/extensionswap" target="_blank" rel="noopener"><img src="https://mozolist.com/badge?theme=light" alt="Featured on mozolist" width="153" height="54" style="height:36px;width:auto" /></a><a href="https://tinylaunch.com" target="_blank" rel="noopener"><img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" style="height:36px;width:auto" /></a><span style="background:#0f172a;border-radius:8px;padding:3px 8px;display:inline-flex;align-items:center"><a href="https://fazier.com" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge" style="height:36px;width:auto" /></a></span></span></div></footer>
 <script>(function(){var b=document.getElementById("themeToggle");function apply(m){document.body.classList.toggle("light",m==="light");if(b)b.textContent=m==="light"?"☾ Dark":"☀ Light";}var saved=null;try{saved=localStorage.getItem("extensionswap_theme")||localStorage.getItem("es-theme");}catch(e){}apply(saved||"dark");if(b)b.addEventListener("click",function(){var m=document.body.classList.contains("light")?"dark":"light";try{localStorage.setItem("extensionswap_theme",m);}catch(e){}apply(m);});})();</script><script>(function(){
 "use strict";
@@ -400,7 +518,9 @@ resetBtn.addEventListener("click",function(){
   qualityEl.value="40";pctEl.textContent="40%";kbEl.value="200";
 });
 drop.addEventListener("click",function(){input.click();});
-drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+var chooseBtn=document.getElementById("compChooseBtn");
+if(chooseBtn)chooseBtn.addEventListener("click",function(e){e.stopPropagation();input.click();});
+drop.addEventListener("keydown",function(e){if(e.target!==drop)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
 input.addEventListener("change",function(){if(input.files.length)addFiles(input.files);input.value="";});
 ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("drag");});});
 ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("drag");});});
@@ -416,4 +536,5 @@ document.addEventListener("paste",function(e){
 });
 })();
 </script>
+<script>(function(){document.querySelectorAll(".comp-faq-q").forEach(function(btn){btn.addEventListener("click",function(){var item=btn.closest(".comp-faq-item");var ans=item.querySelector(".comp-faq-a");var open=ans.hidden;ans.hidden=!open;btn.setAttribute("aria-expanded",String(open));item.classList.toggle("open",open);});});})();</script>
 </body></html>
