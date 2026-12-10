@@ -441,6 +441,9 @@ export default function App() {
           <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             It is made for anyone who needs a quick format change: designers sharing images, students turning documents into PDFs, and anyone moving data between CSV and JSON. If you are unsure which format to pick, the guides below explain each one in plain language.
           </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            In Pakistan, most people browse on Android phones over 4G — and ExtensionSwap is built for that. Because nothing is uploaded, converting a file costs no mobile data for uploads, there is no app to install, and it works on low-end phones too.
+          </p>
         </section>
 
         {/* AdSense: in-feed ad after the guide, before the footer */}
@@ -501,6 +504,7 @@ export default function App() {
             <h3 className={`text-sm font-bold mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>Resources</h3>
             <ul className="space-y-2 text-sm">
               <li><a href="/articles.html" className="hover:text-indigo-500 transition-colors">Articles</a></li>
+              <li><a href="/converters.html" className="hover:text-indigo-500 transition-colors">All Converters</a></li>
               <li><a href="/about.html" className="hover:text-indigo-500 transition-colors">About</a></li>
               <li><a href="/contact.html" className="hover:text-indigo-500 transition-colors">Contact</a></li>
               <li>

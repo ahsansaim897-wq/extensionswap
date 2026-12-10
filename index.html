@@ -41,7 +41,7 @@
       "name": "ExtensionSwap — Free File Converter",
       "url": "https://www.extensionswap.online/",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any",
+      "operatingSystem": "Web",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "description": "Free online file converter. Convert images, documents, data and audio in your browser with no upload and no sign-up."
     }
@@ -51,11 +51,49 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Is this file converter really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every conversion is free with no sign-up. Files are converted in your browser." } },
-        { "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Conversion happens 100% client-side in your browser memory." } },
-        { "@type": "Question", "name": "What is the maximum file size?", "acceptedAnswer": { "@type": "Answer", "text": "50 MB per file." } },
-        { "@type": "Question", "name": "Can I convert a multi-page PDF to JPG?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every page up to 20 pages is rendered; multi-page PDFs download as a ZIP with one image per page." } }
+        { "@type": "Question", "name": "Is this file converter really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every conversion on this page is free, with no sign-up. Files are converted in your browser, so there is no server cost per file and no account needed." } },
+        { "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Conversion happens 100% client-side, in your browser memory. Your photos, documents and audio never leave your device. Close the tab and the files are gone from memory." } },
+        { "@type": "Question", "name": "What is the maximum file size?", "acceptedAnswer": { "@type": "Answer", "text": "50 MB per file. Larger files can freeze a browser tab because everything runs in memory. For bigger files, compress or split them first, then convert." } },
+        { "@type": "Question", "name": "How do I convert HEIC photos from my iPhone to JPG?", "acceptedAnswer": { "@type": "Answer", "text": "Drop the HEIC file above, choose JPG as the target, and click Convert. The photo is decoded in your browser and downloaded as a JPG you can share anywhere." } },
+        { "@type": "Question", "name": "Can I convert a multi-page PDF to JPG?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every page (up to 20 pages) is rendered as an image. If the PDF has more than one page you get a ZIP file with one image per page, named page-1, page-2, and so on." } },
+        { "@type": "Question", "name": "Why can I not convert to AVIF, MP3 or SVG?", "acceptedAnswer": { "@type": "Answer", "text": "Browsers cannot honestly encode those formats from a web page. Some converters return a different format with a renamed extension — we removed those options instead of misleading you. Real AVIF, MP3 and vector SVG export need a server encoder." } },
+        { "@type": "Question", "name": "Can I convert many files at once?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drop multiple files, set each target format, click Convert All, then download everything together as one ZIP file." } },
+        { "@type": "Question", "name": "Does converting reduce image quality?", "acceptedAnswer": { "@type": "Answer", "text": "JPG uses high quality (92%) — it looks the same to the eye, but the file is much smaller than a full-quality export. PNG and TIFF are lossless, so you keep maximum detail. WebP uses high quality (85%) for the same reason." } }
       ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to convert a file with ExtensionSwap",
+      "step": [
+        { "@type": "HowToStep", "text": "Drop one file or many at once." },
+        { "@type": "HowToStep", "text": "Pick a target format for each file." },
+        { "@type": "HowToStep", "text": "Click Convert, or Convert All for multiple files, and download everything together as a single ZIP file." }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ExtensionSwap",
+      "url": "https://www.extensionswap.online/",
+      "logo": "https://www.extensionswap.online/og-image.webp",
+      "sameAs": [
+        "https://github.com/ahsansaim897-wq/extensionswap",
+        "https://www.producthunt.com/products/extensionswap"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ExtensionSwap",
+      "url": "https://www.extensionswap.online/",
+      "inLanguage": "en"
     }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

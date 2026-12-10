@@ -36,7 +36,23 @@ export const FormatExplorerModal: React.FC<FormatExplorerModalProps> = ({
 
   if (!isOpen) return null;
 
-  const formats = Object.values(FORMAT_DEFINITIONS);
+  // v74 SEO: the registry keeps alias entries (jpeg/tif/yml/heif) so uploaded
+  // files are detected, and a zip "unpack" pseudo-output. The modal must show
+  // only real, canonical conversion pathways: no aliases, no unpack, no
+  // self-pairs (jpg -> jpeg is jpg -> jpg). Every output badge links to its
+  // real conversion page (all canonical pairs have one — verified).
+  const HIDDEN_EXTENSIONS = new Set(['jpeg', 'tif', 'yml', 'heif', 'zip']);
+  const canonicalOutputs = (fmt: (typeof FORMAT_DEFINITIONS)[string]) =>
+    Array.from(
+      new Set(
+        fmt.supportedOutputs
+          .map((out) => (out === 'jpeg' ? 'jpg' : out))
+          .filter((out) => out !== 'unpack' && out !== fmt.extension)
+      )
+    );
+  const formats = Object.values(FORMAT_DEFINITIONS).filter(
+    (fmt) => !HIDDEN_EXTENSIONS.has(fmt.extension)
+  );
 
   const filteredFormats = formats.filter((fmt) => {
     const matchesCategory = selectedCategory === 'all' || fmt.category === selectedCategory;
@@ -46,7 +62,7 @@ export const FormatExplorerModal: React.FC<FormatExplorerModalProps> = ({
     const matchesName = fmt.name.toLowerCase().includes(query);
     const matchesExt = fmt.extension.toLowerCase().includes(query);
     const matchesDesc = fmt.description.toLowerCase().includes(query);
-    const matchesOutputs = fmt.supportedOutputs.some((out) => out.toLowerCase().includes(query));
+    const matchesOutputs = canonicalOutputs(fmt).some((out) => out.toLowerCase().includes(query));
 
     return matchesCategory && (matchesName || matchesExt || matchesDesc || matchesOutputs);
   });
@@ -154,8 +170,9 @@ export const FormatExplorerModal: React.FC<FormatExplorerModalProps> = ({
             Popular:
           </span>
           {POPULAR_PRESETS.slice(0, 6).map((p) => (
-            <span
+            <a
               key={`${p.from}-${p.to}`}
+              href={`/${p.from}-to-${p.to}.html`}
               className={`text-xs px-2.5 py-1 rounded-md font-mono font-medium shrink-0 flex items-center gap-1 border ${
                 isDark
                   ? 'bg-slate-800 text-slate-300 border-slate-700'
@@ -165,7 +182,7 @@ export const FormatExplorerModal: React.FC<FormatExplorerModalProps> = ({
               <span className="uppercase">{p.from}</span>
               <ArrowRight className="w-3 h-3 text-indigo-500" />
               <span className="uppercase text-indigo-600 dark:text-indigo-300 font-bold">{p.to}</span>
-            </span>
+            </a>
           ))}
         </div>
 
@@ -221,13 +238,14 @@ export const FormatExplorerModal: React.FC<FormatExplorerModalProps> = ({
                   Can be converted to:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {fmt.supportedOutputs.map((target) => (
-                    <span
+                  {canonicalOutputs(fmt).map((target) => (
+                    <a
                       key={target}
-                      className="text-xs px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 font-mono font-semibold uppercase"
+                      href={`/${fmt.extension}-to-${target}.html`}
+                      className="text-xs px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 font-mono font-semibold uppercase hover:bg-indigo-500/20"
                     >
                       .{target}
-                    </span>
+                    </a>
                   ))}
                 </div>
               </div>
