@@ -87,12 +87,12 @@ body.light th,body.light td{border-color:#e2e8f0}
 .comp-thumb-na{display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:1.5rem;font-weight:800}
 .comp-file-info{flex:1;min-width:12rem}
 .comp-file-name{font-weight:700;font-size:.875rem;color:#f1f5f9;margin:0 0 .3rem;word-break:break-all}
-.comp-file-sizes{margin:0;color:#94a3b8;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.75rem}
-.comp-badge{display:inline-block;background:#14532d;color:#34d399;border-radius:.5rem;padding:.05rem .5rem;font-weight:800;font-size:.75rem}
+.comp-file-sizes{margin:0;color:#e2e8f0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:1rem;font-weight:700}
+.comp-badge{display:inline-block;background:#14532d;color:#34d399;border-radius:.625rem;padding:.15rem .75rem;font-weight:800;font-size:.875rem}
 .comp-badge.kept{background:#1e293b;color:#94a3b8}
 .comp-file-note{margin:.35rem 0 0;color:#94a3b8;font-size:.75rem}
 .comp-file-status{margin:.35rem 0 0;color:#818cf8;font-size:.75rem}
-.comp-download{background:#4f46e5;color:#fff;border:0;border-radius:.6rem;padding:.55rem 1rem;font-weight:600;font-size:.875rem;cursor:pointer;white-space:nowrap;transition:all .15s}
+.comp-download{background:#4f46e5;color:#fff;border:0;border-radius:.75rem;padding:.875rem 1.75rem;font-weight:600;font-size:1rem;cursor:pointer;white-space:nowrap;transition:all .15s;box-shadow:0 4px 6px -1px rgba(79,70,229,.4),0 2px 4px -2px rgba(79,70,229,.4)}
 .comp-download:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
 .comp-compare{margin:1rem auto 0;max-width:720px}
 .comp-compare-wrap{position:relative;border-radius:.75rem;overflow:hidden;background:#020617;max-height:360px}
@@ -102,7 +102,6 @@ body.light th,body.light td{border-color:#e2e8f0}
 .comp-compare-divider::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#4f46e5;width:2rem;height:2rem;border-radius:50%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20width='16'%20height='16'%20fill='none'%20stroke='%23fff'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M8%203%204%207l4%204'/%3E%3Cpath%20d='M4%207h16'/%3E%3Cpath%20d='m16%2021%204-4-4-4'/%3E%3Cpath%20d='M20%2017H4'/%3E%3C/svg%3E");background-size:16px 16px;background-position:center;background-repeat:no-repeat}
 .comp-compare-slider{width:100%;accent-color:#6366f1;cursor:pointer;margin-top:.5rem}
 .comp-compare-labels{display:flex;justify-content:space-between;color:#94a3b8;font-size:.75rem;margin:.3rem 0 0}
-.comp-summary{margin-top:1rem;font-weight:700;font-size:.875rem;color:#f1f5f9;background:rgba(15,23,42,.6);border:1px solid rgba(30,41,59,.8);border-radius:.75rem;padding:.8rem 1rem}
 .comp-features{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1rem 0}
 .comp-feature{border:1px solid rgba(30,41,59,.8);border-radius:.75rem;background:rgba(15,23,42,.4);padding:1rem}
 .comp-feature h3{margin:0 0 .4rem;color:#fff;font-size:1rem}
@@ -111,12 +110,12 @@ body.light th,body.light td{border-color:#e2e8f0}
 body.light .comp-drop{background:rgba(99,102,241,.05);border-color:rgba(99,102,241,.3)}
 body.light .comp-drop:hover,body.light .comp-drop.drag{border-color:#6366f1;background:rgba(99,102,241,.1)}
 body.light .comp-drop-title{color:#0f172a}
-body.light .comp-level,body.light .comp-file,body.light .comp-feature,body.light .comp-summary{background:#fff;border-color:#e2e8f0}
+body.light .comp-level,body.light .comp-file,body.light .comp-feature{background:#fff;border-color:#e2e8f0}
 body.light .comp-radio{color:#0f172a}
 body.light .comp-pct{background:#f1f5f9;border-color:#cbd5e1;color:#0f172a}
 body.light .comp-kb-wrap input{background:#fff;border-color:#cbd5e1;color:#0f172a}
 body.light .comp-file-name{color:#0f172a}
-body.light .comp-file-sizes{color:#475569}
+body.light .comp-file-sizes{color:#0f172a}
 body.light .comp-file-note,body.light .comp-level-note,body.light .comp-compare-labels{color:#64748b}
 body.light .comp-feature h3{color:#0f172a}
 body.light .comp-feature p{color:#475569}
@@ -227,8 +226,6 @@ body.light .comp-seo p{color:#475569}
 body.light .comp-apply-menu{background:#fff;border-color:#e2e8f0;box-shadow:0 20px 25px -5px rgba(0,0,0,.1)}
 body.light .comp-apply-menu button{color:#0f172a}
 body.light .comp-apply-menu button:hover{background:rgba(99,102,241,.08)}
-body.light .comp-summary{background:#fff;border-color:#e2e8f0;color:#0f172a}
-body.light .comp-summary strong{color:#047857}
 body.light .comp-card:hover{border-color:#818cf8;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(99,102,241,.12)}
 body.light .comp-thumb{background:#e2e8f0}
 body.light .comp-thumb-na{color:#64748b}
@@ -293,7 +290,8 @@ body.light .comp-step:hover{border-color:#818cf8;box-shadow:0 20px 25px -5px rgb
 .comp-level-opt{display:flex;align-items:center;gap:.7rem;min-width:0}
 .comp-level-opt-quality{flex:1;min-width:18rem}
 .comp-level-opt-maxsize{flex-shrink:0}
-@media(max-width:720px){.comp-level-opt-quality,.comp-level-opt-maxsize{flex-basis:100%}}
+.comp-level-options .comp-apply-row{margin-top:0;flex-shrink:0}
+@media(max-width:720px){.comp-level-opt-quality,.comp-level-opt-maxsize,.comp-level-options .comp-apply-row{flex-basis:100%}}
 /* (6) guide cards — homepage article design */
 .card{display:flex;flex-direction:column;text-decoration:none;border:1px solid #1e293b;background:rgba(15,23,42,.6);border-radius:1rem;padding:1.25rem;margin:0;transition:all .3s}
 .card:hover{transform:translateY(-6px);border-color:rgba(99,102,241,.6);box-shadow:0 25px 50px -12px rgba(0,0,0,.45),0 0 24px rgba(99,102,241,.12)}
@@ -351,16 +349,23 @@ body.light .card p{color:#475569}
 <div class="comp-kb-wrap"><input type="number" id="compKb" min="10" max="51200" value="200" aria-label="Max file size in KB"> <span>KB</span></div>
 <span class="comp-hint" title="The compressor finds the quality that fits your target size. If it cannot reach the target, it keeps the smallest file it can make — never bigger than the original.">?</span>
 </div>
-</div>
 <div class="comp-apply-row">
 <button class="comp-apply" id="compApply" type="button">Apply</button>
 <div class="comp-apply-menu-wrap"><button class="comp-apply-caret" id="compApplyCaret" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More actions"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <div class="comp-apply-menu" id="compApplyMenu" hidden><button type="button" id="compApplyAll">Apply to All</button><button type="button" id="compReset">Reset</button></div></div>
 </div>
+</div>
 <p class="comp-level-note">Apply compresses the selected image. Apply to All compresses every image. Reset restores Quality 40%.</p>
 </div>
-<p class="comp-summary" id="compSummary" hidden></p>
 </div>
+<section class="comp-section">
+<div class="comp-sec-head"><h2>How to compress</h2><p class="comp-sec-sub">Three quick steps — no sign-up, no upload, no waiting.</p></div>
+<div class="comp-steps">
+<div class="comp-step"><div class="comp-step-num"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></div><h3>Drop your images</h3><p>Drop your images above — or click the box, or paste one with Ctrl+V (max 50 MB each).</p></div>
+<div class="comp-step"><div class="comp-step-num"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></div><h3>Pick a level</h3><p>Pick Quality or a Max File Size (KB), then click Apply — or Apply to All for the whole batch.</p></div>
+<div class="comp-step"><div class="comp-step-num"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></div><h3>Download</h3><p>Compare the before and after, then download each compressed image.</p></div>
+</div>
+</section>
 <section class="comp-section">
 <div class="comp-sec-head"><h2>Why compress images?</h2><p class="comp-sec-sub">Everything runs in your browser — your images never leave your device.</p></div>
 <div class="comp-features">
@@ -371,22 +376,14 @@ body.light .card p{color:#475569}
 </div>
 </section>
 <section class="comp-section">
-<div class="comp-sec-head"><h2>How to compress</h2><p class="comp-sec-sub">Three quick steps — no sign-up, no upload, no waiting.</p></div>
-<div class="comp-steps">
-<div class="comp-step"><div class="comp-step-num">1</div><h3>Drop your images</h3><p>Drop your images above — or click the box, or paste one with Ctrl+V (max 50 MB each).</p></div>
-<div class="comp-step"><div class="comp-step-num">2</div><h3>Pick a level</h3><p>Pick Quality or a Max File Size (KB), then click Apply — or Apply to All for the whole batch.</p></div>
-<div class="comp-step"><div class="comp-step-num">3</div><h3>Download</h3><p>Compare the before and after, then download each compressed image.</p></div>
-</div>
-</section>
-<section class="comp-section">
 <div class="comp-sec-head"><h2>Related guides</h2><p class="comp-sec-sub">Plain-language guides to the image formats this compressor handles.</p></div>
 <div class="comp-guide-grid">
-<a class="card" href="/jpg-guide.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?fm=webp&fit=crop&w=800&q=80" alt="A camera taking a photo" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>JPG</h2></div><p>What JPG is, why photos use it, and how to convert JPG to PNG or PDF without losing more quality than you have to.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
-<a class="card" href="/png-guide.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?fm=webp&fit=crop&w=800&q=80" alt="Abstract 3D render" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>PNG</h2></div><p>Lossless quality and transparency explained — when PNG beats JPG and WebP, and how to convert it to a smaller file.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
-<a class="card" href="/webp-guide.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?fm=webp&fit=crop&w=800&q=80" alt="Laptop showing a website" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>WebP</h2></div><p>The web's smallest image format: why WebP beats JPG and PNG for websites, and how to convert to it free.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
-<a class="card" href="/gif-guide.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?fm=webp&fit=crop&w=800&q=80" alt="Retro video game console" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>GIF</h2></div><p>What GIF is, why animations and memes use it, and how to convert GIF to PNG or JPG without losing the picture.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
-<a class="card" href="/bmp-guide.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?fm=webp&fit=crop&w=800&q=80" alt="Colourful abstract paint" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>BMP</h2></div><p>What BMP is, why Windows uses it for uncompressed images, and how to convert BMP to JPG or PNG for the web.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
-<a class="card" href="/svg-guide.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?fm=webp&fit=crop&w=800&q=80" alt="Vector design work" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>SVG</h2></div><p>Vector graphics explained — why logos scale without blur, how to convert SVG to PNG, and why PNG to SVG is not offered.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
+<a class="card" href="/compress-jpg.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?fm=webp&fit=crop&w=800&q=80" alt="A camera taking a photo" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>Compress JPG</h2></div><p>How to compress JPG online — free, private, no sign-up. Pick a quality level or a target file size, and never make a file bigger.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
+<a class="card" href="/compress-png.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?fm=webp&fit=crop&w=800&q=80" alt="Abstract 3D render" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>Compress PNG</h2></div><p>How to compress PNG online — free and private. PNG is lossless, so the compressor shrinks it via WebP and keeps your transparency.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
+<a class="card" href="/compress-webp.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?fm=webp&fit=crop&w=800&q=80" alt="Laptop showing a website" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>Compress WebP</h2></div><p>How to compress WebP online — free and private. The web’s smallest format can still shrink further with the right quality level.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
+<a class="card" href="/compress-gif.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?fm=webp&fit=crop&w=800&q=80" alt="Retro video game console" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>Compress GIF</h2></div><p>How to compress GIF online — free and private. Still GIFs shrink well; animated GIFs become a still image, so check the result first.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
+<a class="card" href="/compress-bmp.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?fm=webp&fit=crop&w=800&q=80" alt="Colourful abstract paint" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>Compress BMP</h2></div><p>How to compress BMP online — free and private. BMP is uncompressed, so it shrinks the most: a 6 MB BMP often becomes under 500 KB.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
+<a class="card" href="/compress-svg.html" target="_blank" rel="noopener noreferrer"><div class="card-img"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?fm=webp&fit=crop&w=800&q=80" alt="Vector design work" loading="lazy"><span class="badge badge-image">Image</span><span class="img-overlay"></span></div><div class="card-title-row"><svg class="book-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>Compress SVG</h2></div><p>How to compress SVG online — free and private. The vector is rasterized and compressed; great for uploads, but keep the SVG for logos.</p><span class="read-pill">Read guide <span class="pill-arrow">→</span></span></a>
 </div>
 </section>
 <section class="comp-section comp-faq-sec">
@@ -415,7 +412,6 @@ var MAX_BYTES=50*1024*1024;
 var drop=document.getElementById("compDrop");
 var input=document.getElementById("compFileInput");
 var list=document.getElementById("compList");
-var summary=document.getElementById("compSummary");
 var qualityEl=document.getElementById("compQuality");
 var pctEl=document.getElementById("compPct");
 var kbEl=document.getElementById("compKb");
@@ -565,19 +561,8 @@ function renderEntry(entry){
 function renderAll(){
   list.innerHTML="";
   entries.forEach(function(en){list.appendChild(renderEntry(en));});
-  updateSummary();
   var lvl=document.getElementById("compLevel");
   if(lvl)lvl.hidden=entries.length===0;
-}
-function updateSummary(){
-  var done=entries.filter(function(e){return e.result;});
-  if(!done.length){summary.hidden=true;summary.textContent="";return;}
-  var o=0,r=0;
-  done.forEach(function(e){o+=e.origSize;r+=e.resultSize;});
-  var savedPct=o>0?Math.round((1-r/o)*100):0;
-  var txt=done.length+" image"+(done.length>1?"s":"")+" · "+fmt(o)+" → "+fmt(r);
-  txt+=savedPct>0?" · "+savedPct+"% smaller":" · already optimized — no file got bigger";
-  summary.textContent=txt;summary.hidden=false;
 }
 
 async function addFiles(fileList){
