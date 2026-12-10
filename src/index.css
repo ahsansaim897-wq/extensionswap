@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Tailwind v4 dark: variant follows the OS by default; the app toggles a
+   `dark` class on <html> (ThemeContext), so bind dark: to that class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Skip link (WCAG 2.4.1): hidden until keyboard focus, then visible */
 .skip-link {
   position: absolute;
