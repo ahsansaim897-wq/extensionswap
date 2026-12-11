@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ArrowLeftRight,
   Layers,
   Cpu,
   Sun,
@@ -32,20 +31,15 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
-        {/* Brand */}
-        <a href="/" className="flex items-center gap-3 cursor-pointer" title="ExtensionSwap — Home">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 ring-1 ring-indigo-400/20">
-            <ArrowLeftRight className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <span
-              className={`font-bold text-lg tracking-tight ${
-                isDark ? 'text-white' : 'text-slate-900'
-              }`}
-            >
-              ExtensionSwap
-            </span>
-          </div>
+        {/* Brand — theme-aware logo image (logo-dark.webp / logo-light.webp) */}
+        <a href="/" className="flex items-center cursor-pointer" title="ExtensionSwap — Home">
+          <img
+            src={isDark ? '/logo-dark.webp' : '/logo-light.webp'}
+            alt="ExtensionSwap — Free File Converter"
+            className="h-10 w-auto"
+            width={176}
+            height={40}
+          />
         </a>
 
         {/* Main menu links */}

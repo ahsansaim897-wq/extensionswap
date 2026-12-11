@@ -461,13 +461,14 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 ring-1 ring-indigo-400/20">
-                <svg viewBox="0 0 64 64" className="w-5 h-5" aria-hidden="true"><path d="M18 24h26l-6-6M46 40H20l6 6" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </div>
-              <span className={`font-bold text-base tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                ExtensionSwap
-              </span>
+            <div className="flex items-center mb-3">
+              <img
+                src={isDark ? '/logo-dark.webp' : '/logo-light.webp'}
+                alt="ExtensionSwap — Free File Converter"
+                className="h-10 w-auto"
+                width={176}
+                height={40}
+              />
             </div>
             <p className="text-sm leading-relaxed">
               A free file converter that runs entirely in your browser. Files are processed on your device and are never uploaded to a server.
