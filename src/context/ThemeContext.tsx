@@ -36,10 +36,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');
-      document.body.className = "bg-slate-950 text-slate-100 antialiased font-['Plus_Jakarta_Sans',sans-serif] min-h-screen transition-colors duration-200 selection:bg-indigo-500/30 selection:text-indigo-200";
+      document.body.className = "bg-slate-950 text-slate-100 antialiased font-['Plus_Jakarta_Sans','Plus_Jakarta_Sans_Fallback',sans-serif] min-h-screen transition-colors duration-200 selection:bg-indigo-500/30 selection:text-indigo-200";
     } else {
       root.classList.remove('dark');
-      document.body.className = "bg-slate-50 text-slate-900 antialiased font-['Plus_Jakarta_Sans',sans-serif] min-h-screen transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-800";
+      document.body.className = "bg-slate-50 text-slate-900 antialiased font-['Plus_Jakarta_Sans','Plus_Jakarta_Sans_Fallback',sans-serif] min-h-screen transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-800";
     }
   }, [theme]);
 

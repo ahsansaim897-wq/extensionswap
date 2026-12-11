@@ -4,6 +4,47 @@
    `dark` class on <html> (ThemeContext), so bind dark: to that class. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* CLS fix (11 Dec 2026): font-metric-matched fallback faces.
+   When the webfont has not arrived yet, text renders in the local fallback
+   with the webfont's line box (ascent/descent/line-gap overrides) and width
+   (size-adjust), so the hero and all text keep their final height and the
+   page does not shift when the webfont swaps in. Metrics from
+   @capsizecss/metrics (Plus Jakarta Sans: ascent 1038, descent -222,
+   lineGap 0, UPM 1000, latin xWidthAvg 468; JetBrains Mono: ascent 1020,
+   descent -300, lineGap 0, UPM 1000, xWidthAvg 600). size-adjust is the
+   ratio of (xWidthAvg/UPM): PJS 0.468 vs Arial 913/2048=0.4458 and Roboto
+   911/2048=0.4448 -> 105% covers both; JBM 0.6em vs Courier New
+   1229/2048=0.6001em -> 100%. The overrides only affect the fallback
+   window; once the webfont loads it renders exactly as before. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans'), local('Roboto');
+  ascent-override: 103.8%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: local('Courier New'), local('Consolas'), local('Menlo'), local('Monaco');
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
+/* Mono stack: webfont first, then its metric-matched fallback, then the
+   system mono stack (unchanged apart from the inserted fallback). */
+@theme {
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
 /* Skip link (WCAG 2.4.1): hidden until keyboard focus, then visible */
 .skip-link {
   position: absolute;

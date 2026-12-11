@@ -265,7 +265,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] transition-colors duration-200 ${
+      className={`min-h-screen flex flex-col font-['Plus_Jakarta_Sans','Plus_Jakarta_Sans_Fallback',sans-serif] transition-colors duration-200 ${
         isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50/70 text-slate-800'
       }`}
     >
