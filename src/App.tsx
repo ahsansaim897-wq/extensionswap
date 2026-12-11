@@ -537,7 +537,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3 flex-wrap">
               <a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer">
-                <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="255" height="55" />
+                <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="167" height="36" style={{ height: 36, width: 'auto' }} />
               </a>
               <a href="https://mozolist.com/launch/extensionswap" target="_blank" rel="noopener">
                 <img src="https://mozolist.com/badge?theme=light" alt="Featured on mozolist" width="153" height="54" style={{ height: 36, width: 'auto' }} />
