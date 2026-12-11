@@ -537,17 +537,17 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3 flex-wrap">
               <a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer">
-                <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="167" height="36" style={{ height: 36, width: 'auto' }} />
+                <img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="167" height="36" style={{ height: 36, width: 'auto', display: 'block' }} />
               </a>
               <a href="https://mozolist.com/launch/extensionswap" target="_blank" rel="noopener">
-                <img src="https://mozolist.com/badge?theme=light" alt="Featured on mozolist" width="153" height="54" style={{ height: 36, width: 'auto' }} />
+                <img src="https://mozolist.com/badge?theme=light" alt="Featured on mozolist" width="153" height="54" style={{ height: 36, width: 'auto', display: 'block' }} />
               </a>
               <a href="https://tinylaunch.com" target="_blank" rel="noopener">
-                <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" width="202" height="36" style={{ height: 36, width: 'auto' }} />
+                <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" width="202" height="36" style={{ height: 36, width: 'auto', display: 'block' }} />
               </a>
               <span style={{ background: '#0f172a', borderRadius: 8, padding: '3px 8px', display: 'inline-flex', alignItems: 'center' }}>
                 <a href="https://fazier.com" target="_blank" rel="noopener noreferrer">
-                  <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="70" height="30" alt="Fazier badge" style={{ height: 30, width: 'auto' }} />
+                  <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="70" height="30" alt="Fazier badge" style={{ height: 30, width: 'auto', display: 'block' }} />
                 </a>
               </span>
             </div>
