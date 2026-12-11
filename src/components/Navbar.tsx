@@ -58,10 +58,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a href="/image-compressor.html" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Compressor</a>
           <a href="/converters.html" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">All Converters</a>
           <a href="/articles.html" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Articles</a>
-          <a href="/privacy-policy.html" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy Policy</a>
-          <a href="/terms.html" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a>
-          <a href="/about.html" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
-          <a href="/contact.html" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
         </nav>
 
         {/* Actions */}
