@@ -542,7 +542,7 @@ export default function App() {
                 <img src="https://mozolist.com/badge?theme=light" alt="Featured on mozolist" width="153" height="54" style={{ height: 36, width: 'auto' }} />
               </a>
               <a href="https://tinylaunch.com" target="_blank" rel="noopener">
-                <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" style={{ height: 36, width: 'auto' }} />
+                <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" width="202" height="36" style={{ height: 36, width: 'auto' }} />
               </a>
               <span style={{ background: '#0f172a', borderRadius: 8, padding: '3px 8px', display: 'inline-flex', alignItems: 'center' }}>
                 <a href="https://fazier.com" target="_blank" rel="noopener noreferrer">

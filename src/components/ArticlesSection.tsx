@@ -12,7 +12,7 @@ const TAG_BADGE: Record<string, string> = {
 const ARTICLES = [
   {
     href: '/jpg-guide.html',
-    image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80',
     alt: 'A camera taking a photo',
     title: 'JPG',
     tag: 'Image',
@@ -20,7 +20,7 @@ const ARTICLES = [
   },
   {
     href: '/png-guide.html',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
     alt: 'Abstract 3D render',
     title: 'PNG',
     tag: 'Image',
@@ -28,7 +28,7 @@ const ARTICLES = [
   },
   {
     href: '/pdf-guide.html',
-    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80',
     alt: 'Documents and paperwork',
     title: 'PDF',
     tag: 'Document',
@@ -36,7 +36,7 @@ const ARTICLES = [
   },
   {
     href: '/heic-guide.html',
-    image: 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=600&q=80',
     alt: 'iPhone photography',
     title: 'HEIC',
     tag: 'Image',
@@ -44,7 +44,7 @@ const ARTICLES = [
   },
   {
     href: '/webp-guide.html',
-    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=600&q=80',
     alt: 'Laptop showing a website',
     title: 'WebP',
     tag: 'Image',
@@ -52,7 +52,7 @@ const ARTICLES = [
   },
   {
     href: '/csv-json-guide.html',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80',
     alt: 'Data dashboard on a screen',
     title: 'CSV to JSON',
     tag: 'Data',
@@ -60,7 +60,7 @@ const ARTICLES = [
   },
   {
     href: '/tiff-guide.html',
-    image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80',
     alt: 'Newspapers and print archive',
     title: 'TIFF',
     tag: 'Image',
@@ -68,7 +68,7 @@ const ARTICLES = [
   },
   {
     href: '/svg-guide.html',
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80',
     alt: 'Vector design work',
     title: 'SVG',
     tag: 'Image',
@@ -76,7 +76,7 @@ const ARTICLES = [
   },
   {
     href: '/audio-guide.html',
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
     alt: 'Headphones',
     title: 'Audio: MP3 vs WAV',
     tag: 'Audio',
@@ -146,6 +146,8 @@ export const ArticlesSection: React.FC = () => {
             <div className="relative overflow-hidden rounded-xl mb-3">
               <img
                 src={a.image}
+                srcSet={a.image.replace('w=600', 'w=400') + ' 400w, ' + a.image + ' 600w'}
+                sizes="(max-width: 640px) 340px, 365px"
                 alt={a.alt}
                 loading="lazy"
                 className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.08]"

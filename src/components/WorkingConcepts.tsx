@@ -34,8 +34,7 @@ interface ConversionCaseStudy {
   description: string;
 }
 
-const CASE_STUDIES: ConversionCaseStudy[] = [
-  {
+const CASE_STUDIES: ConversionCaseStudy[] = [  {
     id: 'heic-to-jpg',
     title: 'Apple iPhone HEIC to Web JPEG',
     sourceFormat: 'HEIC',
@@ -52,8 +51,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [
       'EXIF orientation auto-corrected',
       'Universal compatibility across Windows and Android',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
     description: 'Converts proprietary iOS high-efficiency camera captures into lightweight, universally compatible JPEG images without uploading private photos to any server.',
   },
   {
@@ -73,8 +72,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [
       'Substantially reduces web page Largest Contentful Paint (LCP)',
       'Zero noticeable chromatic artifacting',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80',
     description: 'Dramatically cuts payload size for transparent UI elements, illustrations, and logos while preserving transparent cutouts with mathematical precision.',
   },
   {
@@ -94,8 +93,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [
       'Quantized DEFLATE compression for compact footprint',
       'Perfect for emailing previews of design proofs',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
     description: 'Decodes heavy desktop-publishing TIFF files in pure JavaScript and outputs optimized PNGs suitable for instant web embedding and client distribution.',
   },
   {
@@ -115,8 +114,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [
       'Clean alpha channel preservation',
       'Ready for social media banners and non-vector apps',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80',
     description: 'Renders XML vector definitions onto a high-resolution canvas (up to 2048px on the longest side), producing crisp, pixel-perfect raster graphics with zero jagged edges.',
   },
 ];
@@ -127,6 +126,10 @@ export const WorkingConcepts: React.FC = () => {
   const [viewMode, setViewMode] = useState<'converted' | 'original' | 'split'>('converted');
   const [visible, setVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
+  // v75 PageSpeed: showcase image is 332 CSS px on mobile, up to 653 px on
+  // desktop — serve 600w / 700w candidates so each viewport gets its size.
+  const showcaseSrcSet = (u: string) =>
+    u.replace('w=600', 'w=700') + ' 700w, ' + u + ' 600w';
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -342,6 +345,8 @@ export const WorkingConcepts: React.FC = () => {
                 >
                   <img
                     src={viewMode === 'original' ? selectedCaseStudy.originalVisual : selectedCaseStudy.convertedVisual}
+                    srcSet={showcaseSrcSet(viewMode === 'original' ? selectedCaseStudy.originalVisual : selectedCaseStudy.convertedVisual)}
+                    sizes="(max-width: 1024px) 332px, 653px"
                     alt={selectedCaseStudy.title}
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
