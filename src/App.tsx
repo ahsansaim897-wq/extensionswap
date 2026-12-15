@@ -9,6 +9,7 @@ import {
   extractFileExtension,
   getFileCategory,
   getSupportedTargets,
+  FORMAT_DEFINITIONS,
   DEFAULT_CONVERSION_OPTIONS,
 } from './utils/formatRegistry';
 import { triggerDownload } from './utils/download';
@@ -42,11 +43,21 @@ export default function App() {
   const [isExplorerOpen, setIsExplorerOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [toolHint, setToolHint] = useState<string | null>(null);
+  // Target format from a landing-page slug (/?tool=pdf-to-jpg), validated
+  // against the registry's supported pairs. When set, newly added files
+  // preselect it as their Output (if valid for that file) instead of the
+  // generic default — the lightweight equivalent of a pre-set tool on
+  // every landing page. Unknown/invalid slugs leave this null.
+  const [toolTarget, setToolTarget] = useState<string | null>(null);
   useEffect(() => {
     const tool = new URLSearchParams(window.location.search).get('tool');
     if (!tool) return;
     const label = tool.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     setToolHint(label);
+    const match = tool.toLowerCase().match(/^([a-z0-9]+)-to-([a-z0-9]+)$/);
+    if (match && FORMAT_DEFINITIONS[match[1]]?.supportedOutputs.includes(match[2])) {
+      setToolTarget(match[2]);
+    }
   }, []);
 
   // Pick smart default target extension
@@ -80,6 +91,18 @@ export default function App() {
     return targets[0] || 'txt';
   };
 
+  // Initial Output for a newly added file: the landing-page slug's target
+  // when it is a valid conversion target for this file, else the smart
+  // default. A mismatched upload simply falls back — the preselected
+  // value is always a real dropdown option, and the visitor can still
+  // change it manually.
+  const getInitialTarget = (ext: string, category: string): string => {
+    if (toolTarget && getSupportedTargets(ext).includes(toolTarget)) {
+      return toolTarget;
+    }
+    return getDefaultTarget(ext, category);
+  };
+
   // Add files to the conversion queue
   const handleFilesAdded = async (files: File[]) => {
     const newItems: QueueItem[] = [];
@@ -98,7 +121,7 @@ export default function App() {
           for (const uFile of unpacked) {
             const ext = extractFileExtension(uFile.name);
             const category = getFileCategory(ext);
-            const target = getDefaultTarget(ext, category);
+            const target = getInitialTarget(ext, category);
 
             newItems.push({
               id: `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
@@ -121,7 +144,7 @@ export default function App() {
 
       const ext = extractFileExtension(file.name);
       const category = getFileCategory(ext);
-      const target = getDefaultTarget(ext, category);
+      const target = getInitialTarget(ext, category);
 
       newItems.push({
         id: `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
