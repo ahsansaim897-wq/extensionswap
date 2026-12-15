@@ -144,7 +144,7 @@ export default function App() {
     setQueue((prev) =>
       prev.map((item) =>
         item.id === id
-          ? { ...item, targetExtension, status: 'idle', error: undefined, result: undefined }
+          ? { ...item, targetExtension, status: 'idle', error: undefined, result: undefined, progressText: undefined }
           : item
       )
     );
@@ -165,20 +165,30 @@ export default function App() {
     setQueue((prev) => prev.filter((i) => i.status !== 'completed'));
   };
 
+  // Per-page progress for multi-page PDF conversions, shown on the card so
+  // a long conversion never looks like a hang.
+  const reportProgress = (id: string) => (page: number, total: number) => {
+    setQueue((prev) =>
+      prev.map((i) =>
+        i.id === id ? { ...i, progressText: `Converting page ${page} of ${total}...` } : i
+      )
+    );
+  };
+
   // Convert a single item
   const handleConvertSingle = async (id: string) => {
     const item = queue.find((i) => i.id === id);
     if (!item) return;
 
     setQueue((prev) =>
-      prev.map((i) => (i.id === id ? { ...i, status: 'converting', error: undefined } : i))
+      prev.map((i) => (i.id === id ? { ...i, status: 'converting', error: undefined, progressText: undefined } : i))
     );
 
     try {
       const { processConversion } = await import('./utils/converters');
-      const result = await processConversion(item);
+      const result = await processConversion(item, reportProgress(id));
       setQueue((prev) =>
-        prev.map((i) => (i.id === id ? { ...i, status: 'completed', result } : i))
+        prev.map((i) => (i.id === id ? { ...i, status: 'completed', result, progressText: undefined } : i))
       );
 
     } catch (err: any) {
@@ -186,7 +196,7 @@ export default function App() {
       setQueue((prev) =>
         prev.map((i) =>
           i.id === id
-            ? { ...i, status: 'error', error: err?.message || 'Conversion failed' }
+            ? { ...i, status: 'error', error: err?.message || 'Conversion failed', progressText: undefined }
             : i
         )
       );
@@ -202,21 +212,21 @@ export default function App() {
 
     for (const item of pendingItems) {
       setQueue((prev) =>
-        prev.map((i) => (i.id === item.id ? { ...i, status: 'converting', error: undefined } : i))
+        prev.map((i) => (i.id === item.id ? { ...i, status: 'converting', error: undefined, progressText: undefined } : i))
       );
 
       try {
         const { processConversion } = await import('./utils/converters');
-        const result = await processConversion(item);
+        const result = await processConversion(item, reportProgress(item.id));
         setQueue((prev) =>
-          prev.map((i) => (i.id === item.id ? { ...i, status: 'completed', result } : i))
+          prev.map((i) => (i.id === item.id ? { ...i, status: 'completed', result, progressText: undefined } : i))
         );
       } catch (err: any) {
         console.error(`Conversion failed for ${item.name}:`, err);
         setQueue((prev) =>
           prev.map((i) =>
             i.id === item.id
-              ? { ...i, status: 'error', error: err?.message || 'Conversion failed' }
+              ? { ...i, status: 'error', error: err?.message || 'Conversion failed', progressText: undefined }
               : i
           )
         );

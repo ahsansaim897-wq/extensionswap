@@ -180,7 +180,7 @@ export const ConversionCard: React.FC<ConversionCardProps> = ({
         {item.status === 'converting' && (
           <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium flex items-center gap-1.5">
             <ArrowLeftRight className="w-3.5 h-3.5 animate-spin" />
-            Converting extension to .{item.targetExtension}...
+            {item.progressText || `Converting extension to .${item.targetExtension}...`}
           </p>
         )}
 

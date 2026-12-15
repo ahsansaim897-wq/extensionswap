@@ -57,6 +57,7 @@ export interface QueueItem {
   targetExtension: string;
   status: ConversionStatus;
   progress: number; // 0 to 100
+  progressText?: string; // e.g. "Converting page 3 of 20..." for multi-page PDFs
   error?: string;
   options: ConversionOptions;
   result?: ConvertedResult;

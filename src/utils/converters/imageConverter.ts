@@ -1,7 +1,6 @@
 import { ConversionOptions, ConvertedResult } from '../../types';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
-import * as pdfjsLib from 'pdfjs-dist';
 // Configures the pdf.js worker (locally bundled, same-origin) before any
 // getDocument() call — see pdfWorkerSetup.ts.
 import './pdfWorkerSetup';
@@ -222,44 +221,75 @@ export async function imageToIco(canvas: HTMLCanvasElement, size = 64): Promise<
 }
 
 
-async function convertPdfToImages(file: File, baseName: string, ext: string, options: ConversionOptions): Promise<ConvertedResult> {
-  const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-  const total = Math.min(pdf.numPages, 20);
-  const { renderPdfToCanvas } = await import('./pdfRenderer');
-  const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : ext === 'bmp' ? 'image/bmp' : ext === 'tiff' ? 'image/tiff' : 'image/png';
-  const blobs: { name: string; blob: Blob }[] = [];
-  for (let i = 1; i <= total; i++) {
-    const canvas = await renderPdfToCanvas(file, i);
-    const blob = await new Promise<Blob>((resolve, reject) => {
-      if (ext === 'tiff') {
-        const ctx = canvas.getContext('2d')!;
-        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const rgba = new Uint8Array(imgData.data.buffer);
-        const buf = UTIF.encodeImage(rgba, canvas.width, canvas.height);
-        resolve(new Blob([new Uint8Array(buf)], { type: 'image/tiff' }));
-      } else if (ext === 'base64') {
-        resolve(new Blob([canvas.toDataURL('image/png')], { type: 'text/plain' }));
-      } else {
-        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PDF page export failed'))), mime, options.imageQuality ?? 1.0);
+async function convertPdfToImages(
+  file: File,
+  baseName: string,
+  ext: string,
+  options: ConversionOptions,
+  onProgress?: (page: number, total: number) => void
+): Promise<ConvertedResult> {
+  const { openPdf, renderPdfPageToCanvas, withTimeout } = await import('./pdfRenderer');
+  const { pdf, destroy } = await openPdf(file);
+  try {
+    const total = Math.min(pdf.numPages, 20);
+    const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : ext === 'bmp' ? 'image/bmp' : ext === 'tiff' ? 'image/tiff' : 'image/png';
+    // Same quality caps as every other export path (JPG 92%, WebP 85%) —
+    // this path previously encoded at quality 1.0, which is slower and
+    // much larger for no visible gain.
+    const quality =
+      ext === 'jpg' || ext === 'jpeg'
+        ? Math.min(options.imageQuality ?? 1.0, JPG_QUALITY)
+        : ext === 'webp'
+          ? Math.min(options.imageQuality ?? 1.0, WEBP_QUALITY)
+          : options.imageQuality ?? 1.0;
+    const blobs: { name: string; blob: Blob }[] = [];
+    for (let i = 1; i <= total; i++) {
+      onProgress?.(i, total);
+      const canvas = await renderPdfPageToCanvas(pdf, i);
+      try {
+        const blob = await withTimeout(
+          new Promise<Blob>((resolve, reject) => {
+            if (ext === 'tiff') {
+              const ctx = canvas.getContext('2d')!;
+              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const rgba = new Uint8Array(imgData.data.buffer);
+              const buf = UTIF.encodeImage(rgba, canvas.width, canvas.height);
+              resolve(new Blob([new Uint8Array(buf)], { type: 'image/tiff' }));
+            } else if (ext === 'base64') {
+              resolve(new Blob([canvas.toDataURL('image/png')], { type: 'text/plain' }));
+            } else {
+              canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PDF page export failed'))), mime, quality);
+            }
+          }),
+          120_000,
+          `Converting page ${i} of this PDF took too long. The page may be too complex to convert in the browser.`
+        );
+        const pageExt = ext === 'base64' ? 'txt' : ext === 'jpeg' ? 'jpg' : ext;
+        blobs.push({ name: `${baseName}-page-${i}.${pageExt}`, blob });
+      } finally {
+        // Release the canvas backing store promptly — 20 rendered pages
+        // held at once can exhaust memory on smaller devices.
+        canvas.width = 0;
+        canvas.height = 0;
       }
-    });
-    const pageExt = ext === 'base64' ? 'txt' : ext === 'jpeg' ? 'jpg' : ext;
-    blobs.push({ name: `${baseName}-page-${i}.${pageExt}`, blob });
+    }
+    if (blobs.length === 1) {
+      return { blob: blobs[0].blob, dataUrl: URL.createObjectURL(blobs[0].blob), size: blobs[0].blob.size, filename: blobs[0].name, extension: ext, mimeType: mime };
+    }
+    const zip = new JSZip();
+    blobs.forEach((b) => zip.file(b.name, b.blob));
+    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    return { blob: zipBlob, size: zipBlob.size, filename: `${baseName}-${ext}.zip`, extension: 'zip', mimeType: 'application/zip' };
+  } finally {
+    await destroy().catch(() => {});
   }
-  if (blobs.length === 1) {
-    return { blob: blobs[0].blob, dataUrl: URL.createObjectURL(blobs[0].blob), size: blobs[0].blob.size, filename: blobs[0].name, extension: ext, mimeType: mime };
-  }
-  const zip = new JSZip();
-  blobs.forEach((b) => zip.file(b.name, b.blob));
-  const zipBlob = await zip.generateAsync({ type: 'blob' });
-  return { blob: zipBlob, size: zipBlob.size, filename: `${baseName}-${ext}.zip`, extension: 'zip', mimeType: 'application/zip' };
 }
 
 export async function convertImage(
   file: File,
   targetExt: string,
-  options: ConversionOptions
+  options: ConversionOptions,
+  onProgress?: (page: number, total: number) => void
 ): Promise<ConvertedResult> {
   const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
   const sourceExt = (file.name.split('.').pop() || '').toLowerCase();
@@ -271,7 +301,7 @@ export async function convertImage(
   // PDF -> image: convert ALL pages (max 20). 1 page = single image, 2+ pages = ZIP.
   // Previously only page 1 was returned, silently dropping the rest.
   if (sourceExt === 'pdf' && ['png','jpg','jpeg','webp','base64','tiff','bmp'].includes(ext)) {
-    return await convertPdfToImages(file, baseName, ext, options);
+    return await convertPdfToImages(file, baseName, ext, options, onProgress);
   }
 
   // Load source image (handles HEIC, TIFF, PDF, SVG, Base64, JPG, PNG, WEBP, GIF, etc.)

@@ -7,7 +7,10 @@ import { getFileCategory, extractFileExtension } from '../formatRegistry';
 // when the user actually converts a file — before that, the homepage loads
 // ~1.6 MB less JavaScript.
 
-export async function processConversion(item: QueueItem): Promise<ConvertedResult> {
+export async function processConversion(
+  item: QueueItem,
+  onProgress?: (page: number, total: number) => void
+): Promise<ConvertedResult> {
   const ext = (item.originalExtension || extractFileExtension(item.file.name)).toLowerCase();
   const target = item.targetExtension.toLowerCase();
   const category = item.category || getFileCategory(ext);
@@ -28,7 +31,7 @@ export async function processConversion(item: QueueItem): Promise<ConvertedResul
   // If source is an image format, OR if source is PDF converting to an image/base64 format
   if (category === 'image' || (ext === 'pdf' && imageTargets.includes(target) && target !== 'txt')) {
     const { convertImage } = await import('./imageConverter');
-    return await convertImage(item.file, target, item.options);
+    return await convertImage(item.file, target, item.options, onProgress);
   } else if (category === 'audio') {
     const { convertAudio } = await import('./audioConverter');
     return await convertAudio(item.file, target, item.options);
