@@ -52,7 +52,20 @@ export default function App() {
   useEffect(() => {
     const tool = new URLSearchParams(window.location.search).get('tool');
     if (!tool) return;
-    const label = tool.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    const formatDisplayNames: Record<string, string> = {
+      jpg: 'JPG', jpeg: 'JPEG', png: 'PNG', webp: 'WebP', svg: 'SVG',
+      avif: 'AVIF', gif: 'GIF', tiff: 'TIFF', tif: 'TIFF', heic: 'HEIC',
+      heif: 'HEIF', base64: 'Base64', bmp: 'BMP', ico: 'ICO', pdf: 'PDF',
+      json: 'JSON', csv: 'CSV', tsv: 'TSV', yaml: 'YAML', yml: 'YAML',
+      xml: 'XML', txt: 'TXT', md: 'Markdown', html: 'HTML', wav: 'WAV',
+      mp3: 'MP3', ogg: 'OGG', webm: 'WebM', m4a: 'M4A', flac: 'FLAC',
+      zip: 'ZIP',
+    };
+    const label = tool
+      .toLowerCase()
+      .split('-')
+      .map((part) => part === 'to' ? 'to' : formatDisplayNames[part] || part.replace(/\b\w/g, (c) => c.toUpperCase()))
+      .join(' ');
     setToolHint(label);
     const match = tool.toLowerCase().match(/^([a-z0-9]+)-to-([a-z0-9]+)$/);
     if (match && FORMAT_DEFINITIONS[match[1]]?.supportedOutputs.includes(match[2])) {
@@ -338,7 +351,7 @@ export default function App() {
 
 
         {toolHint && (
-          <div className="max-w-2xl mx-auto mb-4 p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-sm">
+          <div className="max-w-2xl mx-auto mb-4 p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-sm text-center">
             Converting <strong>{toolHint}</strong> — drop your file below. It never leaves your browser.
           </div>
         )}
