@@ -370,17 +370,6 @@ export default function App() {
         <div id="niche-workspace" className="scroll-mt-20">
           <div className="mb-12" id="extension-swap-section">
 
-              {/* Global Toolbar when Queue has items */}
-              {queue.length > 0 && (
-                <GlobalToolbar
-                  queue={queue}
-                  onConvertAll={handleConvertAll}
-                  onDownloadZip={handleDownloadZip}
-                  onClearCompleted={handleClearCompleted}
-                  isConverting={isConverting}
-                />
-              )}
-
               {/* Drop Zone Area */}
               <div className="mb-8">
                 <DropZone
@@ -461,6 +450,17 @@ export default function App() {
                     </p>
                   </div>
                 </div>
+              )}
+
+              {/* Global Toolbar when Queue has items — below the file list */}
+              {queue.length > 0 && (
+                <GlobalToolbar
+                  queue={queue}
+                  onConvertAll={handleConvertAll}
+                  onDownloadZip={handleDownloadZip}
+                  onClearCompleted={handleClearCompleted}
+                  isConverting={isConverting}
+                />
               )}
 
             </div>

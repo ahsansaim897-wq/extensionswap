@@ -37,7 +37,7 @@ export const GlobalToolbar: React.FC<GlobalToolbarProps> = ({
 
   return (
     <div
-      className={`sticky top-20 z-30 mb-6 p-4 rounded-2xl backdrop-blur-md border shadow-lg flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 transition-colors ${
+      className={`sticky top-20 z-30 mt-6 p-4 rounded-2xl backdrop-blur-md border shadow-lg flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 transition-colors ${
         isDark
           ? 'bg-slate-900/90 border-slate-800 shadow-black/40 text-slate-100'
           : 'bg-white/90 border-slate-200/90 shadow-slate-200/50 text-slate-800'
