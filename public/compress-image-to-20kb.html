@@ -403,7 +403,9 @@ body.light .fp-sib b{color:#0f172a}
 </section>
 </main><footer class="site-footer"><div class="site-footer-inner"><div class="footer-col"><div class="footer-brand-logo"><img class="brand-logo brand-logo-dark" src="/logo-dark.webp" alt="ExtensionSwap — Free File Converter" width="176" height="40"><img class="brand-logo brand-logo-light" src="/logo-light.webp" alt="ExtensionSwap — Free File Converter" width="176" height="40"></div><p class="footer-tag">A free file converter that runs entirely in your browser. Files are processed on your device and are never uploaded to a server.</p><p class="footer-free">100% Free Forever • No sign-up required</p><p class="footer-email"><a href="mailto:extensionswap@gmail.com">extensionswap@gmail.com</a></p><p class="footer-support"><a class="footer-support-btn" href="mailto:extensionswap@gmail.com">Contact Support</a></p></div><div class="footer-col"><h3>Popular conversions</h3><a href="/jpg-to-png.html">JPG to PNG</a><a href="/png-to-jpg.html">PNG to JPG</a><a href="/heic-to-jpg.html">HEIC to JPG</a><a href="/pdf-to-jpg.html">PDF to JPG</a><a href="/png-to-webp.html">PNG to WebP</a><a href="/csv-to-json.html">CSV to JSON</a></div><div class="footer-col"><h3>Resources</h3><a href="/articles.html">Articles</a><a href="/converters.html">All Converters</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/converters.html">Supported Extensions Matrix</a></div><div class="footer-col"><h3>Legal</h3><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div></div><div class="footer-bottom"><span class="footer-bottom-left">© 2026 ExtensionSwap — Free forever, no sign-up. <a href="https://github.com/ahsansaim897-wq/extensionswap" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="footer-badges"><a href="https://websitelaunches.com/site/extensionswap.online" target="_blank" rel="noopener noreferrer"><img src="https://websitelaunches.com/badge/extensionswap.online.svg" alt="Established online - Public launch record" width="167" height="36" style="height:36px;width:auto"></a><a href="https://mozolist.com/launch/extensionswap" target="_blank" rel="noopener"><img src="https://mozolist.com/badge?theme=light" alt="Featured on mozolist" width="153" height="54" style="height:36px;width:auto" /></a><a href="https://tinylaunch.com" target="_blank" rel="noopener"><img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" width="202" height="36" style="height:36px;width:auto" /></a><span class="footer-fazier-chip"><a href="https://fazier.com" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="70" height="30" alt="Fazier badge" style="height:30px;width:auto" /></a></span></span></div></footer>
 <script>(function(){var b=document.getElementById("themeToggle");var SUN='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Light</span>';var MOON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span>';function apply(m){document.body.classList.toggle("light",m==="light");if(b)b.innerHTML=m==="light"?MOON:SUN;}var saved=null;try{saved=localStorage.getItem("extensionswap_theme")||localStorage.getItem("es-theme");}catch(e){}apply(saved||"dark");if(b)b.addEventListener("click",function(){var m=document.body.classList.contains("light")?"dark":"light";try{localStorage.setItem("extensionswap_theme",m);}catch(e){}apply(m);});})();</script><script>(function(){document.querySelectorAll(".comp-faq-q").forEach(function(btn){btn.addEventListener("click",function(){var item=btn.closest(".comp-faq-item");var open=!item.classList.contains("open");item.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open));});});})();</script><script>(function(){"use strict";
-var TARGET=20*1024;
+/* 19,500 bytes, not 20*1024: some portals count 20KB as 20,000 bytes,
+   so stay safely under both readings. */
+var TARGET=19500;
 var drop=document.getElementById("fpDrop"),input=document.getElementById("fpFileInput"),
 result=document.getElementById("fpResult"),err=document.getElementById("fpError"),
 dims=document.getElementById("fpDims"),dl=document.getElementById("fpDownload");
@@ -411,24 +413,63 @@ var currentFile=null,currentBitmap=null,outUrl=null,origUrl=null;
 function fmt(b){return b>=1024*1024?(b/1048576).toFixed(2)+" MB":(b/1024).toFixed(1)+" KB";}
 function showErr(m){err.textContent=m;err.hidden=!m;}
 function encode(canvas,q){return new Promise(function(res){canvas.toBlob(res,"image/jpeg",q);});}
-async function compressToTarget(bitmap,target,w,h){
+/* Draw at cw x ch in halving steps: one big bilinear jump aliases fine
+   detail and text; stepwise downscaling keeps edges clean. */
+function drawScaled(bitmap,cw,ch){
+  var src=bitmap,sw=bitmap.width,sh=bitmap.height;
+  while(sw>cw*2&&sh>ch*2){
+    var nw=Math.max(cw,Math.round(sw/2)),nh=Math.max(ch,Math.round(sh/2));
+    var step=document.createElement("canvas");step.width=nw;step.height=nh;
+    var sctx=step.getContext("2d");sctx.imageSmoothingEnabled=true;sctx.imageSmoothingQuality="high";
+    sctx.drawImage(src,0,0,nw,nh);src=step;sw=nw;sh=nh;
+  }
+  var canvas=document.createElement("canvas");canvas.width=cw;canvas.height=ch;
+  var ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.drawImage(src,0,0,cw,ch);
+  return canvas;
+}
+/* Highest quality in [lo,hi] whose blob fits target, or null if even lo
+   is too big. */
+async function bestQuality(canvas,target,lo,hi){
+  var top=await encode(canvas,hi);
+  if(top&&top.size<=target)return{blob:top,quality:hi};
+  var floor=await encode(canvas,lo);
+  if(!floor||floor.size>target)return null;
+  var best={blob:floor,quality:lo};
+  for(var i=0;i<7;i++){var mid=(lo+hi)/2;var blob=await encode(canvas,mid);
+    if(!blob)break;
+    if(blob.size<=target){best={blob:blob,quality:mid};lo=mid;}else{hi=mid;}}
+  return best;
+}
+/* Quality-first balance (21 Dec 2026 fix): the old search kept full
+   dimensions and crushed JPEG quality toward 0.05, which turns flat
+   areas and text into visible blocks. Now dimensions shrink until a
+   clean quality (>= Q_FLOOR) fits under the target, then quality is
+   maximised at that size. Exact dimension choices keep their pixels
+   (forms reject wrong dimensions) and only quality is searched. */
+var Q_FLOOR=0.60,Q_MAX=0.92;
+async function compressToTarget(bitmap,target,w,h,exactDims){
+  if(exactDims){
+    var canvas=drawScaled(bitmap,w,h);
+    var r=await bestQuality(canvas,target,0.05,Q_MAX);
+    if(r)return{blob:r.blob,width:w,height:h,quality:r.quality};
+    /* Even q=0.05 too big at exact dims: under-target guarantee wins. */
+  }
   var scale=1;
   while(true){
     var cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
-    var canvas=document.createElement("canvas");canvas.width=cw;canvas.height=ch;
-    var ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
-    ctx.drawImage(bitmap,0,0,cw,ch);
-    var lo=0.05,hi=0.92,best=null;
-    var top=await encode(canvas,hi);
-    if(top&&top.size<=target)best=top;
-    else{
-      for(var i=0;i<9;i++){var mid=(lo+hi)/2;var blob=await encode(canvas,mid);
-        if(!blob)break;
-        if(blob.size<=target){best=blob;lo=mid;}else{hi=mid;}}
+    var c2=drawScaled(bitmap,cw,ch);
+    var hit=await bestQuality(c2,target,Q_FLOOR,Q_MAX);
+    if(hit)return{blob:hit.blob,width:cw,height:ch,quality:hit.quality};
+    if(cw<=80||ch<=80){
+      /* Last resort for pathological images: keep shrinking quality. */
+      var last=await bestQuality(c2,target,0.05,Q_FLOOR);
+      if(last)return{blob:last.blob,width:cw,height:ch,quality:last.quality};
+      var tiny=await encode(c2,0.05);
+      return{blob:tiny,width:cw,height:ch,quality:0.05};
     }
-    if(best)return{blob:best,width:cw,height:ch};
-    if(cw<=100||ch<=100){var last=await encode(canvas,0.05);return{blob:last,width:cw,height:ch};}
-    scale*=0.85;
+    scale*=0.88;
   }
 }
 async function run(){
@@ -438,7 +479,7 @@ async function run(){
   if(dims.value!=="orig"){var p=dims.value.split("x");w=+p[0];h=+p[1];}
   var outBlob,outW=w,outH=h,kept=false;
   if(currentFile.size<=TARGET&&dims.value==="orig"){outBlob=currentFile;kept=true;}
-  else{var r=await compressToTarget(currentBitmap,TARGET,w,h);outBlob=r.blob;outW=r.width;outH=r.height;}
+  else{var r=await compressToTarget(currentBitmap,TARGET,w,h,dims.value!=="orig");outBlob=r.blob;outW=r.width;outH=r.height;}
   if(outUrl)URL.revokeObjectURL(outUrl);
   outUrl=URL.createObjectURL(outBlob);
   document.getElementById("fpOutImg").src=outUrl;
