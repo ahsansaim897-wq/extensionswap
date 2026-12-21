@@ -89,6 +89,11 @@ const COMPRESS_LINKS: MenuLink[] = [
   ['Compress BMP', '/compress-bmp.html'],
   ['Compress SVG', '/compress-svg.html'],
 ];
+// Form-Photo cluster (21 Dec 2026): section inside the Compressor dropdown;
+// links added as each cluster page is approved and built.
+const FORM_PHOTO_LINKS: MenuLink[] = [
+  ['Compress to 20KB', '/compress-image-to-20kb.html'],
+];
 
 interface NavbarProps {
   onOpenExplorer: () => void;
@@ -269,6 +274,28 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }`}
                 >
                   {COMPRESS_LINKS.map(([label, href]) => (
+                    <a
+                      key={href}
+                      href={href}
+                      className={`block px-4 py-2 text-sm transition-colors ${
+                        isDark
+                          ? 'text-slate-300 hover:bg-indigo-500/10 hover:text-indigo-400'
+                          : 'text-slate-600 hover:bg-indigo-50 hover:text-indigo-600'
+                      }`}
+                    >
+                      {label}
+                    </a>
+                  ))}
+                  <div
+                    className={`mx-4 mt-1 border-t pt-2 text-[0.72rem] font-extrabold uppercase tracking-wider ${
+                      isDark
+                        ? 'border-slate-800 text-indigo-400'
+                        : 'border-slate-200 text-indigo-600'
+                    }`}
+                  >
+                    Form Photo Tools
+                  </div>
+                  {FORM_PHOTO_LINKS.map(([label, href]) => (
                     <a
                       key={href}
                       href={href}
