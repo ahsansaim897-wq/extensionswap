@@ -93,6 +93,7 @@ const COMPRESS_LINKS: MenuLink[] = [
 // links added as each cluster page is approved and built.
 const FORM_PHOTO_LINKS: MenuLink[] = [
   ['Compress to 20KB', '/compress-image-to-20kb.html'],
+  ['Compress to 50KB', '/compress-image-to-50kb.html'],
 ];
 
 interface NavbarProps {
