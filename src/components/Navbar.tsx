@@ -94,6 +94,7 @@ const COMPRESS_LINKS: MenuLink[] = [
 const FORM_PHOTO_LINKS: MenuLink[] = [
   ['Compress to 20KB', '/compress-image-to-20kb.html'],
   ['Compress to 50KB', '/compress-image-to-50kb.html'],
+  ['Photo + Signature Resizer', '/photo-signature-resizer.html'],
 ];
 
 interface NavbarProps {
