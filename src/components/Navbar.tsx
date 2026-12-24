@@ -96,6 +96,7 @@ const FORM_PHOTO_LINKS: MenuLink[] = [
   ['Compress to 50KB', '/compress-image-to-50kb.html'],
   ['Photo + Signature Resizer', '/photo-signature-resizer.html'],
   ['Passport Photo Maker', '/passport-photo-maker.html'],
+  ['Signature Generator', '/signature-generator.html'],
 ];
 
 interface NavbarProps {
