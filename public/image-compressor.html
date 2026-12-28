@@ -515,7 +515,7 @@ function renderEntry(entry){
   var card=document.createElement("article");
   card.className="comp-file"+(entry.id===selectedId?" selected":"");
   card.dataset.id=entry.id;
-  var thumbHtml=entry.origURL?'<img class="comp-thumb" src="'+entry.origURL+'" alt="">':'<div class="comp-thumb comp-thumb-na">!</div>';
+  var thumbHtml=entry.origURL?'<img class="comp-thumb" src="'+entry.origURL+'" alt="Your image preview">':'<div class="comp-thumb comp-thumb-na">!</div>';
   var sizesHtml;
   if(entry.error){
     sizesHtml='<p class="comp-file-status">'+esc(entry.error)+'</p>';

@@ -51,8 +51,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [  {
       'EXIF orientation auto-corrected',
       'Universal compatibility across Windows and Android',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fm=webp&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fm=webp&fit=crop&w=600&q=80',
     description: 'Converts proprietary iOS high-efficiency camera captures into lightweight, universally compatible JPEG images without uploading private photos to any server.',
   },
   {
@@ -72,8 +72,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [  {
       'Substantially reduces web page Largest Contentful Paint (LCP)',
       'Zero noticeable chromatic artifacting',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?fm=webp&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?fm=webp&fit=crop&w=600&q=80',
     description: 'Dramatically cuts payload size for transparent UI elements, illustrations, and logos while preserving transparent cutouts with mathematical precision.',
   },
   {
@@ -93,8 +93,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [  {
       'Quantized DEFLATE compression for compact footprint',
       'Perfect for emailing previews of design proofs',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?fm=webp&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?fm=webp&fit=crop&w=600&q=80',
     description: 'Decodes heavy desktop-publishing TIFF files in pure JavaScript and outputs optimized PNGs suitable for instant web embedding and client distribution.',
   },
   {
@@ -114,8 +114,8 @@ const CASE_STUDIES: ConversionCaseStudy[] = [  {
       'Clean alpha channel preservation',
       'Ready for social media banners and non-vector apps',
     ],
-    originalVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80',
-    convertedVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80',
+    originalVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?fm=webp&fit=crop&w=600&q=80',
+    convertedVisual: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?fm=webp&fit=crop&w=600&q=80',
     description: 'Renders XML vector definitions onto a high-resolution canvas (up to 2048px on the longest side), producing crisp, pixel-perfect raster graphics with zero jagged edges.',
   },
 ];
