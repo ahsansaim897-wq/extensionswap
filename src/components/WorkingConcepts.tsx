@@ -348,6 +348,8 @@ export const WorkingConcepts: React.FC = () => {
                     srcSet={showcaseSrcSet(viewMode === 'original' ? selectedCaseStudy.originalVisual : selectedCaseStudy.convertedVisual)}
                     sizes="(max-width: 1024px) 332px, 653px"
                     alt={selectedCaseStudy.title}
+                    width={640}
+                    height={400}
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />

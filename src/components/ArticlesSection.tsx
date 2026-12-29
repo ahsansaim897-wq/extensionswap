@@ -149,6 +149,8 @@ export const ArticlesSection: React.FC = () => {
                 srcSet={a.image.replace('w=600', 'w=400') + ' 400w, ' + a.image + ' 600w'}
                 sizes="(max-width: 640px) 340px, 365px"
                 alt={a.alt}
+                width={600}
+                height={338}
                 loading="lazy"
                 className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.08]"
               />
